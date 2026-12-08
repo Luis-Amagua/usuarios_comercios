@@ -31,6 +31,7 @@ label{display:block;font-size:11px;font-weight:800;margin:11px 0 5px;color:#4a41
 .tag{font-size:11.5px;font-weight:700;color:var(--mu);white-space:nowrap;margin:2px 0 8px;letter-spacing:.3px}.tag b{color:var(--o)}.tag i{font-style:normal;opacity:.45}
 .or{display:flex;align-items:center;gap:10px;color:var(--mu);font-size:11px;margin:18px 0}.or:before,.or:after{content:"";flex:1;height:1px;background:var(--ln)}
 
+/* Iconos iniciales tipo Morfi (4 rubros principales) */
 .cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
 .cat-tile{background:#fff;border:1.5px solid var(--ln);border-radius:18px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:5px;box-shadow:0 4px 14px #7a3a120d;transition:transform .12s,border-color .15s}
 .cat-tile:active{transform:scale(.96)}
@@ -80,7 +81,7 @@ label{display:block;font-size:11px;font-weight:800;margin:11px 0 5px;color:#4a41
 <body>
 <div id="app"></div><nav id="tabs"></nav><div id="sheet" onclick="if(event.target===this)closeSheet()"></div><div id="sheet2" onclick="if(event.target===this)closeLegal()"></div><div id="toast"></div>
 <script>
-// ====== CONFIGURACIÓN: pega aquí tus datos reales de Supabase ======
+// ====== CONFIGURACIÓN ======
 const SB_URL='https://rrflbkkrhmayutwubfon.supabase.co', SB_KEY='sb_publishable_RoM1wH4v0woX81X2lglBzQ_eE3dxIQd';
 const sb=(window.supabase&&SB_URL&&SB_KEY)?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true}}):null;
 const DEMO={client:{user:'cliente@cuponeraff.com',pass:'cliente'},merchant:{user:'comercio',pass:'comercio',id:'m1',name:'Burger House'}};
@@ -88,7 +89,7 @@ const TERMS=['Válido únicamente con consumo en el restaurante.','No aplica par
 let me=null,view='auth',offers=[],loaded=false,coupons=[],cat='all',q='',cseg='act',map=null,qr=null,pend=null,plan='free',pu=null,ip=null,userLoc=null,locActive=false,mer=[];
 try{me=JSON.parse(localStorage.getItem('cf_me')||'null')}catch(e){me=null}
 const $=s=>document.querySelector(s);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&','<':'<','>':'>','"':'"',"'":'''}[c]));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>'CO-'+(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now()).replaceAll('-','').slice(0,20).toUpperCase();
 function shortCode(){const L='ABCDEFGHJKLMNPQRSTUVWXYZ';return L[Math.floor(Math.random()*L.length)]+String(Math.floor(Math.random()*10000)).padStart(4,'0')}
 function toast(t){const x=$('#toast');if(!x)return;x.textContent=t;x.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>x.style.display='none',3500)}
@@ -126,18 +127,23 @@ function go(v){stopScan();view=v;render();scrollTo(0,0)}
 function render(){
  const a=$('#app'),t=$('#tabs');
  if(!a||!t)return;
- if(!me){t.style.display='none';a.innerHTML=view==='mlogin'?mloginH():authH();return}
- const cl=me.role==='client';
- const displayName=String(me.name||'Usuario');
- const items=cl?[['home','🏠','Inicio'],['map','🗺️','Mapa'],['coupons','🎟️','Mis cupones'],['profile','👤','Perfil']]:[['validate','▦','Validar'],['exec','📊','Resumen'],['promos','🏷️','Campañas'],['profile','👤','Perfil']];
- if(!items.some(i=>i[0]===view))view=items[0][0];
- t.style.display='flex';
- t.innerHTML=items.map(i=>`<button class="${view===i[0]?'on':''}" onclick="go('${i[0]}')"><span>${i[1]}</span>${i[2]}</button>`).join('');
- const V={home:homeH,map:mapH,coupons:couponsH,profile:profileH,validate:validateH,exec:execH,promos:promosH}[view];
- a.innerHTML=`<div class="top"><button class="logo" onclick="go(me.role==='client'?'home':'validate')" aria-label="Ir a Inicio">Cuponera<b>ff.</b></button><span class="sub">${cl?'Hola, '+esc(displayName.split(' ')[0]):LOGO+' '+esc(displayName)}</span></div><div class="wrap">${V()}</div>`;
- if(view==='map')setTimeout(initMap,30);
- if(view==='coupons')loadCoupons().then(()=>{if(view==='coupons'){$('#seg').innerHTML=segH();$('#cl').innerHTML=couponListH()}});
- if(view==='validate'||view==='exec')loadMerchant();
+ try{
+  if(!me){t.style.display='none';a.innerHTML=view==='mlogin'?mloginH():authH();return}
+  const cl=me.role==='client';
+  const displayName=String(me.name||'Usuario');
+  const items=cl?[['home','🏠','Inicio'],['map','🗺️','Mapa'],['coupons','🎟️','Mis cupones'],['profile','👤','Perfil']]:[['validate','▦','Validar'],['exec','📊','Resumen'],['promos','🏷️','Campañas'],['profile','👤','Perfil']];
+  if(!items.some(i=>i[0]===view))view=items[0][0];
+  t.style.display='flex';
+  t.innerHTML=items.map(i=>`<button class="${view===i[0]?'on':''}" onclick="go('${i[0]}')"><span>${i[1]}</span>${i[2]}</button>`).join('');
+  const V={home:homeH,map:mapH,coupons:couponsH,profile:profileH,validate:validateH,exec:execH,promos:promosH}[view]||homeH;
+  a.innerHTML=`<div class="top"><button class="logo" onclick="go(me.role==='client'?'home':'validate')" aria-label="Ir a Inicio">Cuponera<b>ff.</b></button><span class="sub">${cl?'Hola, '+esc(displayName.split(' ')[0]):LOGO+' '+esc(displayName)}</span></div><div class="wrap">${V()}</div>`;
+  if(view==='map')setTimeout(initMap,30);
+  if(view==='coupons')loadCoupons().then(()=>{if(view==='coupons'&&$('#seg')&&$('#cl')){$('#seg').innerHTML=segH();$('#cl').innerHTML=couponListH()}});
+  if(view==='validate'||view==='exec')loadMerchant();
+ }catch(err){
+  console.error(err);
+  a.innerHTML=`<div class="wrap"><div class="card"><h3>Error al mostrar la vista</h3><p class="sub" style="margin:6px 0 12px">${esc(err?.message||'Revisa la consola del navegador.')}</p><button class="btn sm" onclick="localStorage.removeItem('cf_me');me=null;view='auth';render()">Reiniciar vista</button></div></div>`;
+ }
 }
 function setMe(u){me=u;localStorage.setItem('cf_me',JSON.stringify(u));view=u.role==='client'?'home':'validate';if(u.role==='client')loadCoupons();render()}
 function logout(){stopScan();me=null;coupons=[];localStorage.removeItem('cf_me');view='auth';render();toast('Sesión cerrada')}
@@ -174,8 +180,8 @@ async function merchantLogin(e){e.preventDefault();
  setMe({role:'merchant',merchantId:m?m.id:DEMO.merchant.id,name:m?m.name:DEMO.merchant.name,user:u,createdAt:m?m.created_at:null});loadOffers()}
 
 // ====== Hojas (modales) ======
-function sheet(h){const s=$('#sheet');s.innerHTML='<div class="sh"><button class="x" onclick="closeSheet()" aria-label="Cerrar">×</button>'+h+'</div>';s.classList.add('show')}
-function closeSheet(){$('#sheet').classList.remove('show')}
+function sheet(h){const s=$('#sheet');if(!s)return;s.innerHTML='<div class="sh"><button class="x" onclick="closeSheet()" aria-label="Cerrar">×</button>'+h+'</div>';s.classList.add('show')}
+function closeSheet(){const s=$('#sheet');if(s)s.classList.remove('show')}
 function openRegister(){sheet(`<h2>Crear cuenta</h2><p class="sub">Ingresa tus datos para empezar a solicitar cupones.</p>
 <form onsubmit="regStep1(event)"><div class="g2"><div><label>Nombre</label><input class="field" id="rf" required maxlength="60"></div><div><label>Apellido</label><input class="field" id="rl" required maxlength="60"></div></div>
 <label>Fecha de nacimiento</label><input class="field" id="rb" type="date" required max="${new Date().toISOString().slice(0,10)}" oninput="chkAge()" onchange="chkAge()">
@@ -224,7 +230,7 @@ const PRIV={
   ['Conservación y seguridad',`Conservaremos los datos mientras dure la relación comercial y el tiempo exigido por la ley. Debes mantener la confidencialidad de tu usuario y contraseña y avisarnos ante cualquier uso no autorizado.`]]]};
 function openPrivacy(t){const[ttl,it]=PRIV[t||'u'];
  $('#sheet2').innerHTML=`<div class="sh"><button class="x" onclick="closeLegal()" aria-label="Cerrar">×</button><h2 style="margin:6px 30px 2px 0">${ttl}</h2><p class="sub">Conforme a la Ley Orgánica de Protección de Datos Personales (LOPDP) del Ecuador y su Reglamento General.</p>${it.map((x,i)=>`<p style="margin-top:10px"><b>${i+1}. ${x[0]}.</b> <span class="sub">${x[1]}</span></p>`).join('')}<button class="btn" style="margin-top:16px" onclick="closeLegal()">Entendido</button></div>`;$('#sheet2').classList.add('show')}
-function closeLegal(){$('#sheet2').classList.remove('show')}
+function closeLegal(){const s=$('#sheet2');if(s)s.classList.remove('show')}
 function chkPw(a,b,e){const v=$('#'+b).value,m=!!v&&$('#'+a).value!==v,x=$('#'+e);x.textContent='Las contraseñas no coinciden.';x.style.display=m?'block':'none';return !m}
 function phoneErr(v){
  if(v.length&&!'09'.startsWith(v.slice(0,2)))return'El celular debe empezar con 09.';
@@ -331,7 +337,7 @@ async function claim(id){
 // ====== Cliente: Mapa gratuito ======
 function distKm(lat1,lng1,lat2,lng2){
  const R=6371,dLat=(lat2-lat1)*Math.PI/180,dLng=(lng2-lng1)*Math.PI/180;
- const a=Math.sin(dLat/2)**2+Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLng/2)**2;
+ const a=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLng/2)*Math.sin(dLng/2);
  return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
 }
 function activeCampsForMerchant(m){
@@ -388,16 +394,16 @@ function openMerchantCampaigns(mId,mName){
 }
 async function initMap(){
  if(!$('#map')||!window.L)return;
- if(map){map.remove();map=null}
- const start=userLoc?[userLoc.lat,userLoc.lng]:[-0.165,-78.484];
- map=L.map('map').setView(start,userLoc?15:13);
- L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
- setTimeout(()=>map&&map.invalidateSize(),120);
- if(userLoc){
-  L.circleMarker([userLoc.lat,userLoc.lng],{radius:8,color:'#fff',weight:2,fillColor:'#2563EB',fillOpacity:1}).addTo(map).bindPopup('<b>Tú estás aquí</b>');
- }
- if(!sb)return;
  try{
+  if(map){map.remove();map=null}
+  const start=userLoc?[userLoc.lat,userLoc.lng]:[-0.165,-78.484];
+  map=L.map('map').setView(start,userLoc?15:13);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+  setTimeout(()=>map&&map.invalidateSize(),120);
+  if(userLoc){
+   L.circleMarker([userLoc.lat,userLoc.lng],{radius:8,color:'#fff',weight:2,fillColor:'#2563EB',fillOpacity:1}).addTo(map).bindPopup('<b>Tú estás aquí</b>');
+  }
+  if(!sb)return;
   const{data}=await sb.from('merchants').select('*');
   if(data&&data.length)mer=data;
   const pts=[];
@@ -427,7 +433,7 @@ async function initMap(){
   }else if(pts.length){
    map.fitBounds(L.latLngBounds(pts).pad(.25),{maxZoom:15});
   }
- }catch(e){}
+ }catch(e){console.error(e)}
 }
 
 // ====== Cliente: Mis cupones ======
@@ -441,7 +447,7 @@ function couponListH(){const by=(a,b)=>new Date(b.created_at)-new Date(a.created
 const caddr=c=>{const a=addrOf({merchantId:c.merchant_id,shop:c.merchant||'',validAt:''});return a?`<p class="sub">📌 ${esc(a)}</p>`:''};
 function segH(){const n=coupons.filter(c=>eff(c)==='ACTIVE').length,h=coupons.length-n;
  return`<button class="${cseg==='act'?'on':''}" onclick="setSeg('act')">Disponibles (${n})</button><button class="${cseg==='hist'?'on':''}" onclick="setSeg('hist')">Usados (${h})</button>`}
-function setSeg(x){cseg=x;$('#seg').innerHTML=segH();$('#cl').innerHTML=couponListH()}
+function setSeg(x){cseg=x;if($('#seg')&&$('#cl')){$('#seg').innerHTML=segH();$('#cl').innerHTML=couponListH()}}
 function couponsH(){return`<div class="seg" id="seg">${segH()}</div><div id="cl">${couponListH()}</div>`}
 function showCoupon(id){const c=coupons.find(x=>x.id===id);if(!c)return;
  sheet(`<div style="text-align:center;padding-top:6px"><h2>${esc(c.merchant)}</h2><p class="sub" style="margin-top:2px">${esc(c.offer)}</p><div class="qr" id="qrb"></div><div class="code">${esc(c.short_code)}</div>
