@@ -12,12 +12,11 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
-:root{--o:#f47721;--o2:#ff9a4d;--od:#df5e0c;--cr:#fff7ef;--ink:#231f1c;--mu:#7b726b;--ln:#f1e6dc;--gr:#16a36a;--rd:#e5483a;--bl:#2563eb;--cy:#0891b2;--pu:#7c3aed;--sh:0 8px 28px #7a3a1214}
+:root{--o:#f47721;--o2:#ff9a4d;--od:#df5e0c;--cr:#fff7ef;--ink:#231f1c;--mu:#7b726b;--ln:#f1e6dc;--gr:#16a36a;--rd:#e5483a;--sh:0 8px 28px #7a3a1214}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{-webkit-text-size-adjust:100%}
 body{margin:0;font:13.5px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(180deg,#ffead8 0,var(--cr) 260px) no-repeat,var(--cr);padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 button,input{font:inherit}button{cursor:pointer;border:0}h1,h2,h3,p{margin:0}h2{font-size:19px;letter-spacing:-.3px}h3{font-size:15px}
-.top{position:sticky;top:0;z-index:5;background:#fffffff0;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--ln);padding:calc(9px + env(safe-area-inset-top)) 16px 9px}
-.top-in{max-width:620px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top{position:sticky;top:0;z-index:5;background:#fffffff0;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--ln);padding:calc(9px + env(safe-area-inset-top)) 16px 9px;display:flex;justify-content:space-between;align-items:center}
 .logo{background:none;border:0;padding:0;color:inherit;cursor:pointer;font-weight:900;font-size:20px;letter-spacing:-.6px}.logo b{color:var(--o)}
 .wrap{padding:16px;max-width:620px;margin:auto}.hide{display:none!important}
 .card{background:#fff;border:1px solid #f4eadf;border-radius:22px;padding:15px;margin-bottom:13px;box-shadow:var(--sh)}
@@ -25,16 +24,25 @@ button,input{font:inherit}button{cursor:pointer;border:0}h1,h2,h3,p{margin:0}h2{
 .btn.sec{background:#fff;color:var(--o);border:1.5px solid #f9c9a3;box-shadow:none}.btn.red{background:#fff;color:var(--rd);border:1.5px solid #f6c1ba;box-shadow:none}.btn.gr{background:linear-gradient(135deg,#2bc48a,var(--gr));box-shadow:0 6px 16px #16a36a33}
 .btn.sm{width:auto;padding:8px 13px;font-size:12px;border-radius:12px}
 .field{width:100%;padding:12px 13px;border:1.5px solid var(--ln);border-radius:14px;background:#fffdfb;outline:0;transition:.15s}.field:focus{border-color:var(--o);box-shadow:0 0 0 3px #f4772120}
+#qs::placeholder{color:#a39a92;opacity:1}
 label{display:block;font-size:11px;font-weight:800;margin:11px 0 5px;color:#4a413b}.sub{color:var(--mu);font-size:12px}
-.eyebrow{color:var(--od);font-size:10px;letter-spacing:1.1px;font-weight:900;text-transform:uppercase;margin-bottom:3px}
 .err{color:var(--rd);font-size:12px;font-weight:700;margin-top:6px;display:none}
 .link{background:none;color:var(--o);font-weight:800;padding:0}
 .hero{text-align:center;padding:24px 0 10px}
 .tag{font-size:11.5px;font-weight:700;color:var(--mu);white-space:nowrap;margin:2px 0 8px;letter-spacing:.3px}.tag b{color:var(--o)}.tag i{font-style:normal;opacity:.45}
 .or{display:flex;align-items:center;gap:10px;color:var(--mu);font-size:11px;margin:18px 0}.or:before,.or:after{content:"";flex:1;height:1px;background:var(--ln)}
-.chips{display:flex;gap:7px;overflow-x:auto;padding:3px 0 12px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
-.chip{background:#fff;border:1.5px solid var(--ln);border-radius:99px;padding:7px 12px;font-weight:700;font-size:12px;white-space:nowrap;color:var(--ink)}
+
+/* Iconos iniciales tipo Morfi (4 rubros principales) */
+.cat-grid{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 12px;margin:0 -2px}.cat-grid::-webkit-scrollbar{display:none}
+.cat-tile{flex:0 0 112px;background:#fff;border:1.5px solid var(--ln);border-radius:18px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:5px;box-shadow:0 4px 14px #7a3a120d;transition:transform .12s,border-color .15s}
+.cat-tile:active{transform:scale(.96)}
+.cat-ico{width:42px;height:42px;border-radius:14px;background:#fff4ea;display:grid;place-items:center;font-size:21px}
+.cat-lbl{font-size:11px;font-weight:800;color:var(--ink);line-height:1.15;text-align:center}
+.cat-tile.on{border-color:var(--o);background:#fff8f2}.cat-tile.on .cat-ico{background:linear-gradient(135deg,var(--o2),var(--o));box-shadow:0 4px 12px #f4772133}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{background:#fff;border:1.5px solid var(--ln);border-radius:99px;padding:6px 12px;font-weight:700;font-size:12px;white-space:nowrap;color:var(--ink)}
 .chip.on{background:linear-gradient(135deg,var(--o2),var(--o));border-color:transparent;color:#fff;box-shadow:0 4px 12px #f4772133}
+
 .offer{padding:0;overflow:hidden;cursor:pointer;transition:transform .12s}.offer:active{transform:scale(.985)}.offer img{width:100%;height:150px;object-fit:cover;display:block;background:#ffe9d6}
 .vis{position:relative}.vis:after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(transparent,#00000038);pointer-events:none}
 .badge{position:absolute;z-index:1;top:11px;left:11px;background:linear-gradient(135deg,var(--o2),var(--o));color:#fff;font-weight:900;padding:5px 11px;border-radius:99px;font-size:12.5px;box-shadow:0 4px 12px #0003}
@@ -46,53 +54,20 @@ label{display:block;font-size:11px;font-weight:800;margin:11px 0 5px;color:#4a41
 #tabs button{flex:1;background:none;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:10px;font-weight:700;color:var(--mu);padding:7px 0;border-radius:18px;transition:.15s}#tabs span{font-size:19px;filter:grayscale(1);opacity:.55}
 #tabs .on{color:var(--o);background:#fff1e6}#tabs .on span{filter:none;opacity:1}
 
-/* Mapa y barra de búsqueda + Mi ubicación */
-.map-bar{display:flex;gap:8px;align-items:stretch;margin-bottom:10px;position:relative}
-.map-search-wrap{position:relative;flex:1;min-width:0}
-.map-search-wrap .field{padding:11px 34px 11px 36px;font-size:13px;background:#fff}
-.map-search-ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:15px;pointer-events:none}
-.map-search-clr{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:#f3e8de;color:var(--ink);width:22px;height:22px;border-radius:50%;font-size:13px;display:none;align-items:center;justify-content:center;padding:0;line-height:1}
-.map-search-clr.show{display:flex}
-.map-suggest{position:absolute;left:0;right:0;top:calc(100% + 5px);background:#fff;border:1.5px solid var(--ln);border-radius:16px;box-shadow:0 12px 28px #231f1c24;z-index:15;max-height:230px;overflow-y:auto;display:none}
-.map-suggest.show{display:block}
-.map-sug-item{padding:10px 13px;border-bottom:1px solid var(--ln);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.map-sug-item:last-child{border-bottom:0}
-.map-sug-item:hover{background:#fff8f1}
-.btn-loc{background:#fff;color:var(--od);border:1.5px solid #f9c9a3;border-radius:14px;padding:0 13px;font-weight:800;font-size:12px;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;box-shadow:var(--sh);flex-shrink:0}
-.btn-loc:active{transform:scale(.97);background:#fff3e8}
-#map{height:calc(100vh - 245px);min-height:330px;border-radius:22px;border:1px solid var(--ln);box-shadow:var(--sh)}
-.user-pin{width:18px;height:18px;border-radius:50%;background:#2563eb;border:3px solid #fff;box-shadow:0 0 0 5px #2563eb33,0 3px 8px #0004}
+.map-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.map-pill-btn{background:#fff;border:1.5px solid var(--ln);border-radius:99px;padding:7px 12px;font-size:12px;font-weight:800;color:var(--ink);display:inline-flex;align-items:center;gap:6px;box-shadow:0 4px 12px #7a3a120d}
+.map-pill-btn.on{border-color:var(--o);color:var(--o);background:#fff8f2}
+#map{position:relative;z-index:0;height:calc(100vh - 245px);min-height:330px;border-radius:22px;border:1px solid var(--ln);box-shadow:var(--sh)}
+.m-pin{background:#fff;border:2px solid var(--o);border-radius:99px;padding:3px 8px;font-weight:900;font-size:11px;color:var(--ink);white-space:nowrap;box-shadow:0 4px 12px #00000024;display:inline-flex;align-items:center;gap:4px;transform:translate(-50%,-100%)}
+.m-pin b{background:var(--o);color:#fff;border-radius:99px;padding:1px 5px;font-size:10px}
+.m-camp-item{border:1.5px solid var(--ln);border-radius:16px;padding:11px 12px;margin-top:9px;background:#fffdfb;display:flex;justify-content:space-between;align-items:center;gap:10px}
 
 .avatar{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,var(--o2),var(--od));color:#fff;font-size:28px;font-weight:900;display:grid;place-items:center;margin:6px auto 10px;box-shadow:0 8px 20px #f4772140}
 .kv{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--ln);gap:12px}.kv:last-child{border:0}.kv span{color:var(--mu)}.kv b{text-align:right;word-break:break-all}
-
-/* KPIs modernos estilo administrador para sección Comercios */
-.kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:13px}
-.kpi{
-  background:#fff;border:1px solid #f4eadf;
-  border-radius:20px;padding:14px;
-  box-shadow:var(--sh);position:relative;overflow:hidden;
-}
-.kpi:before{
-  content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
-  background:var(--accent,var(--o));
-}
-.kpi-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px}
-.kpi-ico{
-  width:34px;height:34px;border-radius:11px;flex-shrink:0;
-  display:grid;place-items:center;font-size:17px;
-  background:var(--bg-soft,#fff3e8);
-}
-.kpi span{font-size:11.5px;color:var(--mu);font-weight:700;line-height:1.25}
-.kpi strong{font-size:25px;font-weight:900;letter-spacing:-.5px;display:block;color:var(--ink)}
-.kpi small{font-size:11px;color:var(--mu);display:block;margin-top:2px}
-.kpi.kpi-wide{grid-column:1 / -1}
-
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:13px}.metrics div{background:#fff;border:1px solid #f4eadf;border-radius:18px;padding:13px;box-shadow:var(--sh)}.metrics span{font-size:11px;color:var(--mu);display:block}.metrics b{font-size:23px;color:var(--o)}
 .bar{height:8px;background:var(--ln);border-radius:9px;margin:5px 0 11px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--o2),var(--o));border-radius:9px}
 .res{border-radius:14px;padding:11px;margin-top:12px;font-size:12.5px}.res.ok{background:#e1f6ec}.res.no{background:#fde7e4}
-.log{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--ln);font-size:12px}.log:last-child{border-bottom:0}
-.log-redeemed{color:var(--gr);font-weight:900}
-
+.log{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--ln);font-size:12px}
 #sheet{position:fixed;inset:0;background:#1d120a80;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);z-index:20;display:none;align-items:flex-end;justify-content:center}#sheet.show{display:flex}#sheet2{position:fixed;inset:0;background:#1d120a80;z-index:30;display:none;align-items:flex-end;justify-content:center}#sheet2.show{display:flex}
 .sh{background:#fff;width:100%;max-width:620px;max-height:92vh;overflow:auto;border-radius:28px 28px 0 0;padding:18px 17px calc(20px + env(safe-area-inset-bottom));position:relative}
 .sh:before{content:"";display:block;width:38px;height:4px;border-radius:4px;background:#e8dcd2;margin:-6px auto 10px}
@@ -103,108 +78,43 @@ label{display:block;font-size:11px;font-weight:800;margin:11px 0 5px;color:#4a41
 #toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#24211f;color:#fff;padding:10px 15px;border-radius:13px;z-index:50;font-size:12px;display:none;max-width:90vw;text-align:center}
 .empty{text-align:center;color:var(--mu);padding:28px 10px}
 .eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);background:none;font-size:18px;padding:8px;line-height:1}
-
-/* Vista de escritorio / PC amplia (pantallas >= 960px no instaladas en modo PWA) */
-@media(min-width:960px){
-  body.desktop-wide{
-    font-size:14px;
-    background:linear-gradient(180deg,#ffead8 0,var(--cr) 220px) no-repeat,var(--cr);
-  }
-  body.desktop-wide .top-in{max-width:1200px}
-  body.desktop-wide .wrap{max-width:1200px;padding:24px 28px}
-  body.desktop-wide .auth-shell{max-width:440px;margin:auto}
-  body.desktop-wide .card{padding:22px 24px;border-radius:24px}
-  body.desktop-wide #tabs{max-width:720px}
-  body.desktop-wide .offer-grid{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:16px;
-  }
-  body.desktop-wide .offer-grid .offer{margin-bottom:0}
-  body.desktop-wide .coupon-grid{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:14px;
-  }
-  body.desktop-wide .coupon-grid .card{margin-bottom:0}
-  body.desktop-wide .kpi-grid{
-    grid-template-columns:repeat(5,1fr);
-    gap:14px;
-  }
-  body.desktop-wide .kpi.kpi-wide{grid-column:auto}
-  body.desktop-wide .exec-charts-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:16px;
-    align-items:start;
-  }
-  body.desktop-wide .exec-charts-grid .card{margin-bottom:0;height:100%}
-  body.desktop-wide #map{height:calc(100vh - 220px);min-height:460px}
-}
-
-/* Si se abre desde computadora en modo PWA standalone, mantener estilo app compacto */
-@media(display-mode:standalone){
-  body.desktop-wide .top-in,
-  body.desktop-wide .wrap{max-width:620px;padding:16px}
-  body.desktop-wide #tabs{max-width:600px}
-  body.desktop-wide .offer-grid,
-  body.desktop-wide .coupon-grid,
-  body.desktop-wide .exec-charts-grid{display:block}
-  body.desktop-wide .offer-grid .offer,
-  body.desktop-wide .coupon-grid .card,
-  body.desktop-wide .exec-charts-grid .card{margin-bottom:13px;height:auto}
-  body.desktop-wide .kpi-grid{grid-template-columns:repeat(2,1fr);gap:10px}
-  body.desktop-wide .kpi.kpi-wide{grid-column:1 / -1}
-}
 </style></head>
 <body>
 <div id="app"></div><nav id="tabs"></nav><div id="sheet" onclick="if(event.target===this)closeSheet()"></div><div id="sheet2" onclick="if(event.target===this)closeLegal()"></div><div id="toast"></div>
 <script>
-// ====== CONFIGURACIÓN: datos de Supabase ======
+// ====== CONFIGURACIÓN ======
 const SB_URL='https://rrflbkkrhmayutwubfon.supabase.co', SB_KEY='sb_publishable_RoM1wH4v0woX81X2lglBzQ_eE3dxIQd';
-const sb=window.supabase?supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true}}):null;
+const sb=(window.supabase&&SB_URL&&SB_KEY)?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true}}):null;
 const DEMO={client:{user:'cliente@cuponeraff.com',pass:'cliente'},merchant:{user:'comercio',pass:'comercio',id:'m1',name:'Burger House'}};
 const TERMS=['Válido únicamente con consumo en el restaurante.','No aplica para pedidos a domicilio ni para llevar.','No aplica promoción sobre promoción ni es acumulable con otras ofertas.'];
-let me=null,view='auth',offers=[],loaded=false,coupons=[],cat='all',q='',cseg='act',map=null,qr=null,pend=null,plan='free',pu=null,ip=null;
-let mapMerchants=[],mapMarkers=[],userLocMarker=null,mapSearchQ='';
-try{me=JSON.parse(localStorage.getItem('cf_me')||'null')}catch(e){}
-
-// Detección automática de dispositivo y modo PWA (Celular/PWA vs PC de escritorio)
-function applyDeviceLayoutMode(){
- const isStandalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
- const isTouchDevice=('ontouchstart' in window)||(navigator.maxTouchPoints>0);
- const isWideScreen=window.innerWidth>=960;
- document.body.classList.toggle('desktop-wide',isWideScreen&&!isStandalone&&!isTouchDevice);
-}
-applyDeviceLayoutMode();
-window.addEventListener('resize',applyDeviceLayoutMode);
-
+let me=null,view='auth',offers=[],loaded=false,coupons=[],cat='all',q='',cseg='act',map=null,qr=null,pend=null,plan='free',pu=null,ip=null,userLoc=null,locActive=false,mer=[];
+try{me=JSON.parse(localStorage.getItem('cf_me')||'null')}catch(e){me=null}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>'CO-'+(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now()).replaceAll('-','').slice(0,20).toUpperCase();
 function shortCode(){const L='ABCDEFGHJKLMNPQRSTUVWXYZ';return L[Math.floor(Math.random()*L.length)]+String(Math.floor(Math.random()*10000)).padStart(4,'0')}
-function toast(t){const x=$('#toast');x.textContent=t;x.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>x.style.display='none',3500)}
+function toast(t){const x=$('#toast');if(!x)return;x.textContent=t;x.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>x.style.display='none',3500)}
 const fdate=d=>d?new Date(d).toLocaleString('es-EC',{timeZone:'America/Guayaquil',dateStyle:'medium',timeStyle:'short'}):'';
 const fday=d=>d?new Date(d).toLocaleDateString('es-EC'):'';
 const fdt=d=>d?new Date(d).toLocaleString('sv-SE',{timeZone:'America/Guayaquil',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}):'';
 const logSub=x=>{const t=x.result==='READ_VALID'?'Pendiente de confirmación':x.result==='REDEEMED'?'':(x.token?'Código '+x.token:'');return t?`<br><span class="sub">${esc(t)}</span>`:''};
 const okMail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
 const pw=(id,ph='',ac='current-password',min='',ev='')=>`<div style="position:relative"><input class="field" id="${id}" type="password" required autocomplete="${ac}" placeholder="${ph}" ${min}${ev?`oninput="${ev}" `:''}style="padding-right:48px"><button type="button" class="eye" onclick="eye('${id}',this)" aria-label="Mostrar u ocultar contraseña">👁️</button></div>`;
-function eye(id,b){const i=$('#'+id),v=i.type==='password';i.type=v?'text':'password';b.textContent=v?'🙈':'👁️'}
+function eye(id,b){const i=$('#'+id);if(!i)return;const v=i.type==='password';i.type=v?'text':'password';b.textContent=v?'🙈':'👁️'}
 const PLAN={free:'Plan Free · 10 cupones',monthly:'Plan Mensual · $2.99',annual:'Plan Anual · $19.99'};
 const RES={READ_VALID:'Lectura válida',REDEEMED:'Canje confirmado',NOT_FOUND:'No reconocido',WRONG_MERCHANT:'Otro comercio',ALREADY_REDEEMED:'Ya utilizado',EXPIRED:'Vencido',INACTIVE:'Inactivo'};
-
-// Emoticon gastronómico limpio para Comercios (reemplaza la casita con cubiertos)
-const LOGO='🍽️';
 
 // ====== Datos ======
 function norm(r){let t=r.terms??[];if(typeof t==='string'){try{t=JSON.parse(t)}catch(_){t=t?[t]:[]}}if(!Array.isArray(t))t=[];
  return{id:r.id,merchantId:r.merchant_id,shop:r.shop||'',branch:r.branch||'',category:r.category||'',discount:r.discount||'',offer:r.offer||'',image:r.image||'',rating:r.rating??'',expires:r.expires||'',description:r.description||'',expiresISO:r.expires_iso||'',active:r.active===true,validAt:r.valid_at||'',terms:t}}
 async function loadOffers(){
- if(!sb){toast('Sin conexión con la base de datos.');return}
+ if(!sb)return;
  try{const{data,error}=await sb.from('promotions').select('id,merchant_id,shop,branch,category,discount,offer,image,rating,expires,description,expires_iso,active,valid_at,terms').order('created_at',{ascending:false});
-  if(error)throw error;offers=(data||[]).map(norm);loaded=true;try{const r=await sb.from('merchants').select('*');if(r.data)mer=r.data}catch(e){}if(['home','promos','exec','coupons'].includes(view))render()}
- catch(e){console.error(e);toast('No se pudieron cargar las promociones.')}}
+  if(error)throw error;offers=(data||[]).map(norm);loaded=true;
+  try{const r=await sb.from('merchants').select('*');if(r.data)mer=r.data}catch(e){}
+  if(['home','promos','exec','coupons'].includes(view))render();
+  if(view==='map')initMap();
+ }catch(e){console.error(e)}}
 function isActive(o){if(!o||o.active!==true)return false;if(o.expiresISO){const t=new Date(o.expiresISO+'T23:59:59-05:00').getTime();if(!isNaN(t)&&Date.now()>t)return false}return true}
 function eff(c){const e=c.expires_at;return c.status==='ACTIVE'&&e&&Date.now()>new Date(e).getTime()?'EXPIRED':c.status}
 function termsOf(c){const o=offers.find(x=>x.id===c.promotion_id);return{t:o&&o.terms.length?o.terms:TERMS,v:(o&&o.validAt)||('Sucursal '+(c.branch||''))}}
@@ -217,22 +127,30 @@ async function loadCoupons(){
 function go(v){stopScan();view=v;render();scrollTo(0,0)}
 function render(){
  const a=$('#app'),t=$('#tabs');
- if(!me){t.style.display='none';a.innerHTML=view==='mlogin'?mloginH():authH();return}
- const cl=me.role==='client';
- const items=cl?[['home','🏠','Inicio'],['map','🗺️','Mapa'],['coupons','🎟️','Mis cupones'],['profile','👤','Perfil']]:[['validate','▦','Validar'],['exec','📊','Resumen'],['promos','🏷️','Campañas'],['profile','👤','Perfil']];
- if(!items.some(i=>i[0]===view))view=items[0][0];
- t.style.display='flex';
- t.innerHTML=items.map(i=>`<button class="${view===i[0]?'on':''}" onclick="go('${i[0]}')"><span>${i[1]}</span>${i[2]}</button>`).join('');
- const V={home:homeH,map:mapH,coupons:couponsH,profile:profileH,validate:validateH,exec:execH,promos:promosH}[view];
- a.innerHTML=`<div class="top"><div class="top-in"><button class="logo" onclick="go(me.role==='client'?'home':'validate')" aria-label="Ir a Inicio">Cuponera<b>ff.</b></button><span class="sub">${cl?'Hola, '+esc(me.name.split(' ')[0]):LOGO+' '+esc(me.name)}</span></div></div><div class="wrap">${V()}</div>`;
- if(view==='map')initMap();if(view==='coupons')loadCoupons().then(()=>{if(view==='coupons'){$('#seg').innerHTML=segH();$('#cl').innerHTML=couponListH()}});
- if(view==='validate'||view==='exec')loadMerchant();
+ if(!a||!t)return;
+ try{
+  if(!me){t.style.display='none';a.innerHTML=view==='mlogin'?mloginH():authH();return}
+  const cl=me.role==='client';
+  const displayName=String(me.name||'Usuario');
+  const items=cl?[['home','🏠','Inicio'],['map','🗺️','Mapa'],['coupons','🎟️','Mis cupones'],['profile','👤','Perfil']]:[['validate','▦','Validar'],['exec','📊','Resumen'],['promos','🏷️','Campañas'],['profile','👤','Perfil']];
+  if(!items.some(i=>i[0]===view))view=items[0][0];
+  t.style.display='flex';
+  t.innerHTML=items.map(i=>`<button class="${view===i[0]?'on':''}" onclick="go('${i[0]}')"><span>${i[1]}</span>${i[2]}</button>`).join('');
+  const V={home:homeH,map:mapH,coupons:couponsH,profile:profileH,validate:validateH,exec:execH,promos:promosH}[view]||homeH;
+  a.innerHTML=`<div class="top"><button class="logo" onclick="go(me.role==='client'?'home':'validate')" aria-label="Ir a Inicio">Cuponera<b>ff.</b></button><span class="sub">${cl?'Hola, '+esc(displayName.split(' ')[0]):LOGO+' '+esc(displayName)}</span></div><div class="wrap">${V()}</div>`;
+  if(view==='map')setTimeout(initMap,30);
+  if(view==='coupons')loadCoupons().then(()=>{if(view==='coupons'&&$('#seg')&&$('#cl')){$('#seg').innerHTML=segH();$('#cl').innerHTML=couponListH()}});
+  if(view==='validate'||view==='exec')loadMerchant();
+ }catch(err){
+  console.error(err);
+  a.innerHTML=`<div class="wrap"><div class="card"><h3>Error al mostrar la vista</h3><p class="sub" style="margin:6px 0 12px">${esc(err?.message||'Revisa la consola del navegador.')}</p><button class="btn sm" onclick="localStorage.removeItem('cf_me');me=null;view='auth';render()">Reiniciar vista</button></div></div>`;
+ }
 }
 function setMe(u){me=u;localStorage.setItem('cf_me',JSON.stringify(u));view=u.role==='client'?'home':'validate';if(u.role==='client')loadCoupons();render()}
 function logout(){stopScan();me=null;coupons=[];localStorage.removeItem('cf_me');view='auth';render();toast('Sesión cerrada')}
 
 // ====== Acceso ======
-function authH(){return`<div class="wrap"><div class="auth-shell"><div class="hero"><div class="logo" style="font-size:30.6px">Cuponera<b>ff.</b></div><p class="tag">Descubre <i>·</i> <b>Ahorra</b> <i>·</i> Disfruta</p><p class="sub">Cupones en tus restaurantes favoritos de Quito.</p></div>
+function authH(){return`<div class="wrap"><div class="hero"><div class="logo" style="font-size:30.6px">Cuponera<b>ff.</b></div><p class="tag">Descubre <i>·</i> <b>Ahorra</b> <i>·</i> Disfruta</p><p class="sub">Cupones en tus restaurantes favoritos de Quito.</p></div>
 <form class="card" onsubmit="clientLogin(event)"><h3>Inicia sesión</h3>
 <label>Correo electrónico</label><input class="field" id="le" type="email" required autocomplete="username">
 <label>Contraseña</label>${pw('lp')}
@@ -240,14 +158,14 @@ function authH(){return`<div class="wrap"><div class="auth-shell"><div class="he
 <button class="btn" style="margin-top:16px">Iniciar sesión</button>
 <p class="sub" style="text-align:center;margin-top:14px">¿Aún no tienes cuenta? <button type="button" class="link" onclick="openRegister()">Regístrate</button></p></form>
 <div class="or">comercio</div>
-<button class="btn sec" onclick="go('mlogin')">${LOGO} Soy un comercio</button></div></div>`}
-function mloginH(){return`<div class="wrap"><div class="auth-shell"><button class="link" onclick="go('auth')">← Volver</button>
+<button class="btn sec" onclick="go('mlogin')">${LOGO} Soy un comercio</button></div>`}
+function mloginH(){return`<div class="wrap"><button class="link" onclick="go('auth')">← Volver</button>
 <div class="hero"><div class="logo" style="font-size:27px">Cuponera<b>ff.</b></div><h2 style="margin-top:8px">Acceso comercios</h2></div>
-<form class="card" onsubmit="merchantLogin(event)"><label>Usuario</label><input class="field" id="mu" required autocomplete="username">
+<form class="card" onsubmit="merchantLogin(event)"><label>Usuario</label><input class="field" id="mu" required autocomplete="username" placeholder="Usuario del comercio">
 <label>Contraseña</label>${pw('mp')}
 <div class="err" id="merr">Usuario o contraseña incorrectos.</div>
 <button class="btn" style="margin-top:16px">Ingresar</button></form>
-<p class="sub" style="text-align:center">¿Quieres ser comercio socio? <button class="link" onclick="openMReq()">Solicítalo aquí</button></p></div></div>`}
+<p class="sub" style="text-align:center">¿Quieres ser comercio socio? <button type="button" class="link" onclick="openMReq()">Solicítalo aquí</button></p></div>`}
 async function clientLogin(e){e.preventDefault();
  const u=$('#le').value.trim().toLowerCase(),p=$('#lp').value;let acc=null;
  if(sb){try{const{data}=await sb.from('users').select('*').eq('email',u).eq('password',p).limit(1);if(data&&data.length)acc=data[0]}catch(x){}}
@@ -263,20 +181,40 @@ async function merchantLogin(e){e.preventDefault();
  setMe({role:'merchant',merchantId:m?m.id:DEMO.merchant.id,name:m?m.name:DEMO.merchant.name,user:u,createdAt:m?m.created_at:null});loadOffers()}
 
 // ====== Hojas (modales) ======
-function sheet(h){const s=$('#sheet');s.innerHTML='<div class="sh"><button class="x" onclick="closeSheet()" aria-label="Cerrar">×</button>'+h+'</div>';s.classList.add('show')}
-function closeSheet(){$('#sheet').classList.remove('show')}
+let sheetOpen=false;
+function sheet(h){const s=$('#sheet');if(!s)return;s.innerHTML='<div class="sh"><button class="x" onclick="closeSheet()" aria-label="Cerrar">×</button>'+h+'</div>';
+ if(!sheetOpen){sheetOpen=true;history.pushState({cfSheet:true},'')}
+ s.classList.add('show')}
+function closeSheet(){const s=$('#sheet');if(!s)return;s.classList.remove('show');
+ if(sheetOpen){sheetOpen=false;if(history.state&&history.state.cfSheet)history.back()}}
+addEventListener('popstate',()=>{if(!sheetOpen)return;sheetOpen=false;$('#sheet')?.classList.remove('show');closeLegal()});
 function openRegister(){sheet(`<h2>Crear cuenta</h2><p class="sub">Ingresa tus datos para empezar a solicitar cupones.</p>
 <form onsubmit="regStep1(event)"><div class="g2"><div><label>Nombre</label><input class="field" id="rf" required maxlength="60"></div><div><label>Apellido</label><input class="field" id="rl" required maxlength="60"></div></div>
 <label>Fecha de nacimiento</label><input class="field" id="rb" type="date" required max="${new Date().toISOString().slice(0,10)}" oninput="chkAge()" onchange="chkAge()">
 <div class="err" id="rbe"></div>
-<label>Correo electrónico</label><input class="field" id="rm" type="email" required maxlength="120">
-<label>Celular</label><input class="field" id="rph" type="tel" inputmode="numeric" maxlength="10" required placeholder="09XXXXXXXX" oninput="this.value=this.value.replace(/\D/g,'');chkPhone('rph','rphe')"><div class="err" id="rphe"></div>
+<label>Correo electrónico</label><input class="field" id="rm" type="email" required maxlength="120" oninput="hideMailErr()">
+<div class="err" id="rme"></div>
+<label>Celular</label><input class="field" id="rph" type="tel" inputmode="numeric" maxlength="10" required placeholder="09XXXXXXXX" oninput="this.value=this.value.replace(/\\D/g,'');chkPhone('rph','rphe')"><div class="err" id="rphe"></div>
 <label>Contraseña</label>${pw('rp1','Mínimo 8 caracteres','new-password','minlength="8" ',"chkPw('rp1','rp2','rp2e')")}
 <label>Confirmar contraseña</label>${pw('rp2','','new-password','minlength="8" ',"chkPw('rp1','rp2','rp2e')")}<div class="err" id="rp2e"></div>
 <label style="display:flex;gap:8px;font-weight:600"><input id="rc" type="checkbox" required style="width:auto"><span>He leído y acepto la <button type="button" class="link" onclick="openPrivacy('u')">Política de Privacidad</button> y autorizo el tratamiento de mis datos personales.</span></label>
-<button class="btn" style="margin-top:14px">Continuar →</button></form>`)}
+<button class="btn" id="reg1btn" style="margin-top:14px">Continuar →</button></form>`)}
+function hideMailErr(){const x=$('#rme');if(x)x.style.display='none'}
+async function emailExists(email){
+ const clean=String(email||'').trim().toLowerCase();
+ if(!clean)return false;
+ if(clean===DEMO.client.user.toLowerCase())return true;
+ if(!sb)return false;
+ try{
+  const{data,error}=await sb.from('users').select('email').ilike('email',clean).limit(1);
+  if(!error&&data&&data.length)return true;
+ }catch(_){}
+ return false;
+}
+
 const DATA_MAIL='soporte@cuponeraff.com';
 const DATA_DAYS=30;
+const LOGO='<svg width="17" height="17" viewBox="0 0 24 24" style="vertical-align:-3px" aria-hidden="true"><path d="M2.5 11 12 2.8 21.5 11V20a1.2 1.2 0 0 1-1.2 1.2H3.7A1.2 1.2 0 0 1 2.5 20z" fill="#f47721"/><path d="M8 9v3a1.5 1.5 0 0 0 3 0V9M9.5 9v9M15.5 18V9c1.7.9 2.2 3 1.3 5.2h-1.3" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const PRIV={
  u:['Política de Privacidad y Protección de Datos',[
   ['Responsable',`Cuponeraff, con domicilio en Quito, Ecuador, es responsable del tratamiento de tus datos personales. Contacto: ${DATA_MAIL}.`],
@@ -298,40 +236,62 @@ const PRIV={
   ['Conservación y seguridad',`Conservaremos los datos mientras dure la relación comercial y el tiempo exigido por la ley. Debes mantener la confidencialidad de tu usuario y contraseña y avisarnos ante cualquier uso no autorizado.`]]]};
 function openPrivacy(t){const[ttl,it]=PRIV[t||'u'];
  $('#sheet2').innerHTML=`<div class="sh"><button class="x" onclick="closeLegal()" aria-label="Cerrar">×</button><h2 style="margin:6px 30px 2px 0">${ttl}</h2><p class="sub">Conforme a la Ley Orgánica de Protección de Datos Personales (LOPDP) del Ecuador y su Reglamento General.</p>${it.map((x,i)=>`<p style="margin-top:10px"><b>${i+1}. ${x[0]}.</b> <span class="sub">${x[1]}</span></p>`).join('')}<button class="btn" style="margin-top:16px" onclick="closeLegal()">Entendido</button></div>`;$('#sheet2').classList.add('show')}
-function closeLegal(){$('#sheet2').classList.remove('show')}
+function closeLegal(){const s=$('#sheet2');if(s)s.classList.remove('show')}
 function chkPw(a,b,e){const v=$('#'+b).value,m=!!v&&$('#'+a).value!==v,x=$('#'+e);x.textContent='Las contraseñas no coinciden.';x.style.display=m?'block':'none';return !m}
 function phoneErr(v){
  if(v.length&&!'09'.startsWith(v.slice(0,2)))return'El celular debe empezar con 09.';
  if(v.length!==10)return'El celular debe tener exactamente 10 dígitos.';
  const r=v.slice(2);
- if(/^(\d)+$/.test(r)||'01234567890123456789'.includes(r)||'98765432109876543210'.includes(r))return'Ingresa un número de celular real, no uno inventado.';
+ if(/^(\d)\1+$/.test(r)||'01234567890123456789'.includes(r)||'98765432109876543210'.includes(r))return'Ingresa un número de celular real, no uno inventado.';
  return''}
 function chkPhone(id,eid,force){const v=$('#'+id).value,e=$('#'+eid),m=(v||force)?phoneErr(v):'';e.textContent=m;e.style.display=m?'block':'none';return !phoneErr(v)}
 function chkAge(){const v=$('#rb').value,e=$('#rbe');if(!v){e.style.display='none';return false}
  const b=new Date(v),n=new Date();let a=n.getFullYear()-b.getFullYear();const m=n.getMonth()-b.getMonth();if(m<0||(m===0&&n.getDate()<b.getDate()))a--;
  const bad=isNaN(a)||a<18||a>110;e.textContent=isNaN(a)||a<0||a>110?'Ingresa una fecha de nacimiento válida.':'Debes ser mayor de 18 años para registrarte.';e.style.display=bad?'block':'none';return !bad}
-function regStep1(e){e.preventDefault();
+
+async function regStep1(e){e.preventDefault();
  if(!chkAge())return toast('Debes ser mayor de 18 años para registrarte.');
  const email=$('#rm').value.trim().toLowerCase(),phone=$('#rph').value.trim();
  if(!okMail(email))return toast('Ingresa un correo válido.');
  if(!chkPhone('rph','rphe',true))return toast($('#rphe').textContent);
  if($('#rp1').value!==$('#rp2').value)return toast('Las contraseñas no coinciden');
+ const btn=$('#reg1btn');if(btn){btn.disabled=true;btn.textContent='Verificando correo...'}
+ const dup=await emailExists(email);
+ if(btn){btn.disabled=false;btn.textContent='Continuar →'}
+ if(dup){
+  const meErr=$('#rme');
+  if(meErr){meErr.textContent='Ya existe una cuenta registrada con este correo electrónico.';meErr.style.display='block'}
+  return toast('Ese correo ya tiene una cuenta asociada.');
+ }
  pu={email,first:$('#rf').value.trim(),last:$('#rl').value.trim(),birth:$('#rb').value,phone,password:$('#rp1').value,plan:'free',status:'activo',created_at:new Date().toISOString()};
  plan='free';planSheet()}
+
 function planSheet(){const P=[['free','Plan Free','$0','10 cupones disponibles'],['monthly','Plan Mensual','$2.99','Cupones ilimitados'],['annual','Plan Anual','$19.99','Duración de 1 año']];
  sheet(`<h2>Elige tu plan</h2><p class="sub">Último paso para activar tu cuenta.</p><div class="plans">${P.map(p=>`<div class="plan ${plan===p[0]?'on':''}" onclick="plan='${p[0]}';planSheet()"><div><b style="color:var(--ink);font-size:13.5px">${p[1]}</b><div class="sub">${p[3]}</div></div><b>${p[2]}</b></div>`).join('')}</div>
 ${plan!=='free'?`<div class="card" style="background:var(--cr)"><b>Pago por transferencia</b><p class="sub" style="margin:4px 0 8px">Banco Pichincha · Cta. Corriente No. 2100849201 · Cuponeraff S.A.</p><label style="margin-top:0">Últimos dígitos del comprobante</label><input class="field" id="cd" inputmode="numeric" maxlength="12" required></div>`:''}
 <button class="btn" onclick="regFinish()">${plan==='free'?'Crear mi cuenta':'Validar el pago'}</button>`)}
+
 async function regFinish(){
- if(!pu)return;pu.plan=plan;pu.status=plan!=='free'?'pendiente_pago':'activo';
+ if(!pu)return;
+ if(await emailExists(pu.email)){
+  openRegister();
+  const meErr=$('#rme');if(meErr){meErr.textContent='Ya existe una cuenta registrada con este correo electrónico.';meErr.style.display='block'}
+  return toast('Ese correo ya tiene una cuenta asociada.');
+ }
+ pu.plan=plan;pu.status=plan!=='free'?'pendiente_pago':'activo';
  if(plan!=='free'){const d=($('#cd')?.value||'').trim();if(!d)return toast('Ingresa los dígitos del comprobante');pu.comprobante_digits=d}
- if(sb){try{const{error}=await sb.from('users').insert([pu]);if(error){toast('Error al registrar: '+error.message);return}}catch(e){toast('No se pudo conectar con la base de datos.');return}}
+ if(sb){try{const{error}=await sb.from('users').insert([pu]);if(error){
+  const msg=String(error.message||'').toLowerCase();
+  if(msg.includes('duplicate')||msg.includes('unique'))return toast('Este correo electrónico ya está registrado.');
+  toast('Error al registrar: '+error.message);return
+ }}catch(e){toast('No se pudo conectar con la base de datos.');return}}
  const u=pu;pu=null;closeSheet();
  setMe({role:'client',user:u.email,name:u.first+' '+u.last,plan:u.plan,status:u.status,createdAt:u.created_at});loadOffers();toast('¡Cuenta creada! Bienvenido/a')}
+
 function openMReq(){sheet(`<h2>Quiero ser comercio socio</h2><p class="sub">Revisaremos tu información y te contactaremos.</p>
 <form onsubmit="sendMReq(event)"><label>Nombre del comercio</label><input class="field" id="bn" required maxlength="120">
 <label>Correo electrónico</label><input class="field" id="be" type="email" required maxlength="120">
-<label>Celular</label><input class="field" id="bp" type="tel" inputmode="numeric" maxlength="10" required placeholder="09XXXXXXXX" oninput="this.value=this.value.replace(/\D/g,'');chkPhone('bp','bpe')"><div class="err" id="bpe"></div>
+<label>Celular</label><input class="field" id="bp" type="tel" inputmode="numeric" maxlength="10" required placeholder="09XXXXXXXX" oninput="this.value=this.value.replace(/\\D/g,'');chkPhone('bp','bpe')"><div class="err" id="bpe"></div>
 <label>Dirección</label><input class="field" id="ba" required maxlength="220" placeholder="Calle, sector y ciudad">
 <label>Instagram (opcional)</label><input class="field" id="bi"><label>TikTok (opcional)</label><input class="field" id="bt"><label>Facebook (opcional)</label><input class="field" id="bf">
 <label style="display:flex;gap:8px;font-weight:600"><input id="bc" type="checkbox" required style="width:auto"><span>He leído y acepto la <button type="button" class="link" onclick="openPrivacy('c')">Política de Privacidad para Comercios</button> y autorizo el tratamiento de los datos del comercio.</span></label>
@@ -344,20 +304,27 @@ async function sendMReq(e){e.preventDefault();
  sheet('<div class="empty"><div style="font-size:32px">🎉</div><h2>¡Gracias por tu interés!</h2><p class="sub" style="margin:8px 0 16px">Revisaremos tu solicitud y nos pondremos en contacto contigo.</p><button class="btn" onclick="closeSheet()">Listo</button></div>')}
 
 // ====== Cliente: Inicio ======
-const CAT={burger:['🍔','Hamburguesas'],pizza:['🍕','Pizza'],cafe:['☕','Cafeterías'],dessert:['🍰','Postres']};
-const catKey=v=>{const t=(v||'').toLowerCase();return /pizza/.test(t)?'pizza':/burger|hambur/.test(t)?'burger':/caf[eé]/.test(t)?'cafe':/postre|dessert/.test(t)?'dessert':t};
+const CAT={burger:['🍔','Hamburguesas'],pizza:['🍕','Pizza'],cafe:['☕','Cafeterías'],dessert:['🍰','Postres'],helado:['🍦','Heladería']};
+const catKey=v=>{const t=(v||'').toLowerCase();return /pizza/.test(t)?'pizza':/burger|hambur/.test(t)?'burger':/caf[eé]/.test(t)?'cafe':/helad|gelato|ice ?cream/.test(t)?'helado':/postre|dessert/.test(t)?'dessert':t};
 const catLbl=k=>CAT[k]?CAT[k][0]+' '+CAT[k][1]:'🍽️ '+(k?k[0].toUpperCase()+k.slice(1):'Otros');
 function listH(){
  const l=offers.filter(isActive).filter(o=>(cat==='all'||catKey(o.category)===cat)&&(!q||(o.shop+o.description+o.offer+catLbl(catKey(o.category))).toLowerCase().includes(q)));
  if(!l.length)return`<div class="empty">${loaded?'No hay promociones disponibles.':'Cargando promociones...'}</div>`;
- return`<div class="offer-grid">`+l.map(o=>`<article class="card offer" onclick="openOffer('${esc(o.id)}')"><div class="vis"><span class="badge">${esc(o.discount)}</span><img loading="lazy" src="${esc(o.image)}" alt="${esc(o.shop)}"></div><div class="ob">
+ return l.map(o=>`<article class="card offer" onclick="openOffer('${esc(o.id)}')"><div class="vis"><span class="badge">${esc(o.discount)}</span><img loading="lazy" src="${esc(o.image)}" alt="${esc(o.shop)}"></div><div class="ob">
  <div class="row"><h3>${esc(o.shop)}</h3><span class="sub">${o.rating!==''?'★ '+esc(o.rating):''}</span></div>
  <p class="sub" style="margin:3px 0">${esc(o.description)}</p>
- <div class="row" style="margin-top:8px"><span class="sub">${catLbl(catKey(o.category))} · 📍 ${esc(o.branch)}</span><b class="more">Ver ›</b></div></div></article>`).join('')+`</div>`}
-function homeH(){const ex=[...new Set(offers.filter(isActive).map(o=>catKey(o.category)).filter(k=>k&&!CAT[k]))];
- return`<input class="field" id="qs" placeholder="🔍 Buscar restaurante o promoción" value="${esc(q)}" oninput="q=this.value.toLowerCase();$('#ol').innerHTML=listH()" style="margin-bottom:10px">
- <div class="chips">${['all',...Object.keys(CAT),...ex].map(c=>`<button class="chip ${cat===c?'on':''}" onclick="cat='${esc(c)}';render()">${c==='all'?'Todos':catLbl(c)}</button>`).join('')}</div><div id="ol">${listH()}</div>`}
-let mer=[];
+ <div class="row" style="margin-top:8px"><span class="sub">${catLbl(catKey(o.category))} · 📍 ${esc(o.branch)}</span><b class="more">Ver ›</b></div></div></article>`).join('')}
+
+function homeH(){
+ const mainCats=['burger','pizza','cafe','dessert','helado'];
+ const tiles=[['all','🍽️','Todos'],...mainCats.map(k=>[k,CAT[k][0],CAT[k][1]])];
+ return`
+ <div class="cat-grid">
+  ${tiles.map(([k,ic,lb])=>`<button type="button" class="cat-tile ${cat===k?'on':''}" onclick="cat=(cat==='${k}'&&'${k}'!=='all')?'all':'${k}';render()"><span class="cat-ico">${ic}</span><span class="cat-lbl">${lb}</span></button>`).join('')}
+ </div>
+ <input class="field" id="qs" placeholder="🔍 Buscar ofertas" value="${esc(q)}" oninput="q=this.value.toLowerCase();$('#ol').innerHTML=listH()" style="margin-bottom:10px">
+ <div id="ol">${listH()}</div>`}
+
 const addrOf=o=>{const m=mer.find(x=>String(x.id)===String(o.merchantId))||mer.find(x=>(x.name||'').toLowerCase()===o.shop.toLowerCase());return(m&&m.address)||o.validAt||''};
 function openOffer(id){const o=offers.find(x=>x.id===id);if(!o)return;const addr=addrOf(o);
  sheet(`<div class="vis" style="border-radius:18px;overflow:hidden;margin-top:22px"><span class="badge">${esc(o.discount)}</span><img src="${esc(o.image)}" alt="${esc(o.shop)}" style="width:100%;height:150px;object-fit:cover;display:block"></div>
@@ -372,142 +339,106 @@ async function claim(id){
  if(sb){try{await sb.from('coupons').insert([c])}catch(e){}}
  coupons.push(c);cseg='act';closeSheet();go('coupons');toast('¡Cupón guardado!')}
 
-// ====== Cliente: Mapa (Buscador de comercios + Mi ubicación) ======
+// ====== Cliente: Mapa gratuito ======
+function distKm(lat1,lng1,lat2,lng2){
+ const R=6371,dLat=(lat2-lat1)*Math.PI/180,dLng=(lng2-lng1)*Math.PI/180;
+ const a=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLng/2)*Math.sin(dLng/2);
+ return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+}
+function activeCampsForMerchant(m){
+ const act=offers.filter(isActive);
+ return act.filter(o=>(m.id!=null&&String(o.merchantId)===String(m.id))||(o.shop||'').trim().toLowerCase()===(m.name||'').trim().toLowerCase());
+}
 function mapH(){
  return`<div class="map-bar">
-   <div class="map-search-wrap">
-     <span class="map-search-ico">🔍</span>
-     <input class="field" id="mapSearchInput" placeholder="Buscar comercios..." value="${esc(mapSearchQ)}" oninput="onMapSearch(this.value)" onfocus="onMapSearch(this.value)" autocomplete="off">
-     <button type="button" class="map-search-clr ${mapSearchQ?'show':''}" id="mapSearchClr" onclick="clearMapSearch()" aria-label="Limpiar búsqueda">×</button>
-     <div class="map-suggest" id="mapSuggest"></div>
-   </div>
-   <button type="button" class="btn-loc" onclick="locateMe()" title="Centrar en mi ubicación actual">📍 Mi ubicación</button>
+  <button type="button" class="map-pill-btn ${locActive?'on':''}" onclick="requestMyLocation()">📍 ${locActive?'Ubicación activa':'Mi ubicación'}</button>
+  <span class="sub" id="mcount">Solo comercios con campañas activas</span>
  </div>
- <div id="map"></div>`;
+ <div id="map"></div>`
 }
-
-function buildMarkerPopup(m){
- return`<b>${esc(m.name)}</b><br>${esc(m.category||'Aliado')}<br><small>${esc(m.address||m.branch||'Quito')}</small><br><a href="https://www.google.com/maps/dir/?api=1&destination=${m.lat},${m.lng}" target="_blank" rel="noopener">Cómo llegar</a>`;
-}
-
-function renderMapMarkers(list){
- if(!map)return;
- mapMarkers.forEach(item=>{try{map.removeLayer(item.marker)}catch(e){}});
- mapMarkers=[];
- const pts=[];
- (list||[]).forEach(m=>{
-  if(m.lat&&m.lng){
-   const lat=+m.lat,lng=+m.lng;
-   pts.push([lat,lng]);
-   const marker=L.marker([lat,lng]).addTo(map).bindPopup(buildMarkerPopup(m));
-   mapMarkers.push({id:m.id,merchant:m,marker});
-  }
- });
- if(pts.length===1)map.setView(pts[0],16);
- else if(pts.length)map.fitBounds(L.latLngBounds(pts).pad(.25),{maxZoom:15});
-}
-
-function onMapSearch(val){
- mapSearchQ=val||'';
- const qLow=mapSearchQ.trim().toLowerCase();
- const clr=$('#mapSearchClr');
- if(clr)clr.classList.toggle('show',qLow.length>0);
- const sug=$('#mapSuggest');
- const filtered=qLow
-  ? mapMerchants.filter(m=>(`${m.name||''} ${m.branch||''} ${m.address||''} ${m.category||''}`).toLowerCase().includes(qLow))
-  : mapMerchants;
- renderMapMarkers(filtered);
- if(!sug)return;
- if(!qLow){
-  sug.classList.remove('show');
-  sug.innerHTML='';
-  return;
- }
- if(!filtered.length){
-  sug.innerHTML=`<div class="map-sug-item"><span class="sub">No se encontraron comercios para "${esc(mapSearchQ)}"</span></div>`;
-  sug.classList.add('show');
-  return;
- }
- sug.innerHTML=filtered.slice(0,8).map(m=>`
-  <div class="map-sug-item" onclick="focusMerchantOnMap('${esc(m.id)}')">
-    <div>
-      <b>${esc(m.name)}</b>
-      <div class="sub">${esc(m.address||m.branch||'Quito')}</div>
-    </div>
-    <span style="color:var(--o);font-weight:800;font-size:11.5px;white-space:nowrap">Ver ›</span>
-  </div>
- `).join('');
- sug.classList.add('show');
-}
-
-function clearMapSearch(){
- mapSearchQ='';
- const inp=$('#mapSearchInput');
- if(inp)inp.value='';
- const clr=$('#mapSearchClr');
- if(clr)clr.classList.remove('show');
- const sug=$('#mapSuggest');
- if(sug){sug.classList.remove('show');sug.innerHTML='';}
- renderMapMarkers(mapMerchants);
-}
-
-function focusMerchantOnMap(id){
- const m=mapMerchants.find(x=>String(x.id)===String(id));
- const sug=$('#mapSuggest');
- if(sug)sug.classList.remove('show');
- if(!m||!map)return;
- const inp=$('#mapSearchInput');
- if(inp)inp.value=m.name;
- mapSearchQ=m.name;
- const clr=$('#mapSearchClr');
- if(clr)clr.classList.add('show');
- renderMapMarkers([m]);
- const found=mapMarkers.find(x=>String(x.id)===String(id));
- if(found&&m.lat&&m.lng){
-  map.setView([+m.lat,+m.lng],16);
-  setTimeout(()=>found.marker.openPopup(),120);
- }
-}
-
-function locateMe(){
- if(!navigator.geolocation){
-  toast('Tu navegador no soporta geolocalización.');
-  return;
- }
- toast('Buscando tu ubicación...');
+function requestMyLocation(){
+ if(!navigator.geolocation)return toast('Tu navegador no soporta ubicación.');
+ toast('Obteniendo tu ubicación...');
  navigator.geolocation.getCurrentPosition(
   pos=>{
-   if(!map)return;
-   const lat=pos.coords.latitude,lng=pos.coords.longitude;
-   if(userLocMarker){try{map.removeLayer(userLocMarker)}catch(e){}}
-   const icon=L.divIcon({className:'',html:'<div class="user-pin"></div>',iconSize:[18,18],iconAnchor:[9,9]});
-   userLocMarker=L.marker([lat,lng],{icon}).addTo(map).bindPopup('<b>📍 Estás aquí</b>');
-   map.setView([lat,lng],16);
-   userLocMarker.openPopup();
+   userLoc={lat:pos.coords.latitude,lng:pos.coords.longitude};
+   locActive=true;
+   const b=$('.map-pill-btn');if(b){b.classList.add('on');b.textContent='📍 Ubicación activa';}
+   if(map){map.setView([userLoc.lat,userLoc.lng],15)}
+   initMap();
+   toast('Mostrando comercios cerca de ti');
   },
-  ()=>{
-   toast('No se pudo obtener tu ubicación. Activa el GPS o permisos de ubicación.');
-  },
-  {enableHighAccuracy:true,timeout:10000,maximumAge:30000}
+  ()=>{toast('No se pudo obtener tu ubicación. Revisa los permisos del navegador.');}
  );
 }
-
+function openMerchantCampaigns(mId,mName){
+ const m=mer.find(x=>String(x.id)===String(mId))||{id:mId,name:mName};
+ const camps=activeCampsForMerchant(m);
+ if(!camps.length)return toast('Este comercio no tiene campañas activas.');
+ const dTxt=(userLoc&&m.lat&&m.lng)?` · a ${distKm(userLoc.lat,userLoc.lng,+m.lat,+m.lng).toFixed(1)} km`:'';
+ sheet(`
+  <div style="margin-top:8px">
+   <span class="pill p-ok">${camps.length} ${camps.length===1?'CAMPAÑA ACTIVA':'CAMPAÑAS ACTIVAS'}</span>
+   <h2 style="margin-top:8px">${esc(m.name||mName)}</h2>
+   <p class="sub">${esc(m.address||m.branch||'Quito')}${esc(dTxt)}</p>
+   <div style="margin-top:10px">
+    ${camps.map(o=>`
+     <div class="m-camp-item">
+      <div style="min-width:0;flex:1">
+       <span class="pill p-ok" style="margin-bottom:4px;display:inline-block">${esc(o.discount)}</span>
+       <h3 style="font-size:14px">${esc(o.offer||o.description)}</h3>
+       <p class="sub">${esc(o.description)}</p>
+       <small class="sub">Válido hasta ${esc(o.expires)}</small>
+      </div>
+      <button type="button" class="btn sm" onclick="openOffer('${esc(o.id)}')">Ver cupón</button>
+     </div>
+    `).join('')}
+   </div>
+  </div>
+ `);
+}
 async function initMap(){
- map=L.map('map').setView([-0.165,-78.484],13);
- L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
- setTimeout(()=>map.invalidateSize(),100);
- document.addEventListener('click',e=>{
-  const box=document.querySelector('.map-search-wrap');
-  const sug=$('#mapSuggest');
-  if(box&&sug&&!box.contains(e.target))sug.classList.remove('show');
- });
- if(!sb)return;
+ if(!$('#map')||!window.L)return;
  try{
+  if(map){map.remove();map=null}
+  const start=userLoc?[userLoc.lat,userLoc.lng]:[-0.165,-78.484];
+  map=L.map('map').setView(start,userLoc?15:13);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+  setTimeout(()=>map&&map.invalidateSize(),120);
+  if(userLoc){
+   L.circleMarker([userLoc.lat,userLoc.lng],{radius:8,color:'#fff',weight:2,fillColor:'#2563EB',fillOpacity:1}).addTo(map).bindPopup('<b>Tú estás aquí</b>');
+  }
+  if(!sb)return;
   const{data}=await sb.from('merchants').select('*');
-  mapMerchants=(data||[]).filter(m=>m.lat&&m.lng);
-  if(mapSearchQ.trim())onMapSearch(mapSearchQ);
-  else renderMapMarkers(mapMerchants);
- }catch(e){}
+  if(data&&data.length)mer=data;
+  const pts=[];
+  let activeMerchants=0;
+  (mer||[]).forEach(m=>{
+   if(!m.lat||!m.lng)return;
+   const camps=activeCampsForMerchant(m);
+   if(!camps.length)return;
+   activeMerchants++;
+   const lat=+m.lat,lng=+m.lng;
+   pts.push([lat,lng]);
+   const topCat=catKey(camps[0].category);const topIco=CAT[topCat]?CAT[topCat][0]:'🍽️';
+   const icon=L.divIcon({
+    className:'',
+    html:`<button type="button" class="m-pin"><span class="m-ico">${topIco}</span><span>${esc(m.name)}</span></button>`,
+    iconSize:[0,0]
+   });
+   const mk=L.marker([lat,lng],{icon}).addTo(map);
+   mk.on('click',()=>openMerchantCampaigns(m.id,m.name));
+  });
+  const mc=$('#mcount');
+  if(mc)mc.textContent=activeMerchants?`${activeMerchants} ${activeMerchants===1?'comercio activo':'comercios activos'}`:'Sin campañas activas en el mapa';
+  if(userLoc&&pts.length){
+   map.fitBounds(L.latLngBounds([...pts,[userLoc.lat,userLoc.lng]]).pad(.25),{maxZoom:15});
+  }else if(pts.length===1){
+   map.setView(pts[0],15);
+  }else if(pts.length){
+   map.fitBounds(L.latLngBounds(pts).pad(.25),{maxZoom:15});
+  }
+ }catch(e){console.error(e)}
 }
 
 // ====== Cliente: Mis cupones ======
@@ -517,20 +448,20 @@ function cardH(c){const s=eff(c),on=s==='ACTIVE',t=termsOf(c);
  <div class="row" style="margin-top:10px"><small class="sub">Caduca: ${fday(c.expires_at)}</small>${on?`<button class="btn sm" onclick="showCoupon('${c.id}')">Ver cupón</button>`:''}</div></div>`}
 function couponListH(){const by=(a,b)=>new Date(b.created_at)-new Date(a.created_at);
  const l=coupons.filter(c=>cseg==='act'?eff(c)==='ACTIVE':eff(c)!=='ACTIVE').sort(by);
- return l.length?`<div class="coupon-grid">`+l.map(cardH).join('')+`</div>`:`<div class="empty">${cseg==='act'?'No tienes cupones disponibles.<br>Explora las promociones en Inicio.':'Aún no tienes cupones usados.'}</div>`}
+ return l.length?l.map(cardH).join(''):`<div class="empty">${cseg==='act'?'No tienes cupones disponibles.<br>Explora las promociones en Inicio.':'Aún no tienes cupones usados.'}</div>`}
 const caddr=c=>{const a=addrOf({merchantId:c.merchant_id,shop:c.merchant||'',validAt:''});return a?`<p class="sub">📌 ${esc(a)}</p>`:''};
 function segH(){const n=coupons.filter(c=>eff(c)==='ACTIVE').length,h=coupons.length-n;
  return`<button class="${cseg==='act'?'on':''}" onclick="setSeg('act')">Disponibles (${n})</button><button class="${cseg==='hist'?'on':''}" onclick="setSeg('hist')">Usados (${h})</button>`}
-function setSeg(x){cseg=x;$('#seg').innerHTML=segH();$('#cl').innerHTML=couponListH()}
+function setSeg(x){cseg=x;if($('#seg')&&$('#cl')){$('#seg').innerHTML=segH();$('#cl').innerHTML=couponListH()}}
 function couponsH(){return`<div class="seg" id="seg">${segH()}</div><div id="cl">${couponListH()}</div>`}
 function showCoupon(id){const c=coupons.find(x=>x.id===id);if(!c)return;
  sheet(`<div style="text-align:center;padding-top:6px"><h2>${esc(c.merchant)}</h2><p class="sub" style="margin-top:2px">${esc(c.offer)}</p><div class="qr" id="qrb"></div><div class="code">${esc(c.short_code)}</div>
  <p class="sub" style="margin:10px 0 4px">Muestra el QR o el código en el comercio</p><p style="font-weight:800;color:var(--o)">Cupón válido por un solo uso</p><p class="sub" style="margin-top:4px">Válido hasta el ${fday(c.expires_at)}</p></div>`);
- new QRCode($('#qrb'),{text:'CUPONERAFF|'+c.token,width:180,height:180,colorDark:'#252525',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}
+ if(window.QRCode)new QRCode($('#qrb'),{text:'CUPONERAFF|'+c.token,width:180,height:180,colorDark:'#252525',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}
 
 // ====== Perfil (cliente y comercio) ======
 function profileH(){const cl=me.role==='client';
- return`<div class="card" style="text-align:center"><div class="avatar">${esc(me.name[0]||'?').toUpperCase()}</div><h2>${esc(me.name)}</h2><p class="sub">${cl?esc(me.user):'Cuenta de comercio'}</p></div>
+ return`<div class="card" style="text-align:center"><div class="avatar">${esc((me.name||'?')[0]).toUpperCase()}</div><h2>${esc(me.name)}</h2><p class="sub">${cl?esc(me.user):'Cuenta de comercio'}</p></div>
  <div class="card">${cl?`<div class="kv"><span>Usuario (correo)</span><b>${esc(me.user)}</b></div><div class="kv"><span>Plan actual</span><b>${PLAN[me.plan]||PLAN.free}</b></div><div class="kv"><span>Miembro desde</span><b>${me.createdAt?fday(me.createdAt):'Reciente'}</b></div>${me.status==='pendiente_pago'?'<div class="kv"><span>Estado</span><b style="color:var(--o)">Pago pendiente de aprobación</b></div>':''}`
  :`<div class="kv"><span>Usuario</span><b>${esc(me.user||'—')}</b></div><div class="kv"><span>Socio desde</span><b>${me.createdAt?fday(me.createdAt):'—'}</b></div>`}</div>
  <div class="card" id="cpw"><button class="btn sec" onclick="openCpw()">🔑 Cambiar contraseña</button></div>
@@ -559,10 +490,7 @@ let mine=[],ev=[];
 const myOffers=()=>offers.filter(o=>o.merchantId===me.merchantId||o.shop.toLowerCase()===me.name.toLowerCase());
 async function loadMerchant(){
  if(sb){try{const a=await sb.from('coupons').select('*').eq('merchant_id',me.merchantId);if(a.data)mine=a.data;const b=await sb.from('events').select('*').eq('merchant_id',me.merchantId).order('at',{ascending:false});if(b.data)ev=b.data}catch(e){}}
- const al=$('#act');if(al)al.innerHTML=ev.length?ev.slice(0,12).map(x=>{
-  const isRedeemed=x.result==='REDEEMED';
-  return`<div class="log"><div><b class="${isRedeemed?'log-redeemed':''}">${RES[x.result]||esc(x.result)}</b>${logSub(x)}</div><span class="sub" style="text-align:right;white-space:nowrap">${fdt(x.at)}</span></div>`;
- }).join(''):'<p class="sub">Todavía no hay lecturas.</p>';
+ const al=$('#act');if(al)al.innerHTML=ev.length?ev.slice(0,12).map(x=>`<div class="log"><div><b>${RES[x.result]||esc(x.result)}</b>${logSub(x)}</div><span class="sub" style="text-align:right;white-space:nowrap">${fdt(x.at)}</span></div>`).join(''):'<p class="sub">Todavía no hay lecturas.</p>';
  const ex=$('#ex');if(ex){ex.innerHTML=execBody();const sc=$('#dsc');if(sc)sc.scrollLeft=sc.scrollWidth}}
 function validateH(){return`<div class="card"><h3>Validar cupón</h3><p class="sub">Escanea el QR o escribe el código de 5 caracteres.</p>
  <div id="reader" style="width:100%;margin-top:12px"></div>
@@ -600,64 +528,11 @@ async function startScan(){
   await qr.start({facingMode:'environment'},{fps:10,qrbox:{width:200,height:200}},d=>{stopScan();validate(d.includes('|')?d.split('|').pop():d)},()=>{});toast('Cámara activada')}
  catch(e){toast('No se pudo activar la cámara.')}}
 async function stopScan(){if(qr){try{if(qr.isScanning)await qr.stop()}catch(e){}qr=null}}
-
 function execBody(){
- const red=mine.filter(c=>c.status==='REDEEMED');
- const camps=myOffers();
- const activeCamps=camps.filter(isActive).length;
- const act=mine.filter(c=>eff(c)==='ACTIVE').length;
- const readsCount=ev.filter(x=>x.result!=='REDEEMED').length;
- const pend=[...new Set(ev.filter(x=>x.result==='READ_VALID'&&x.coupon_id).map(x=>x.coupon_id))].filter(id=>{const c=mine.find(x=>x.id===id);return c&&c.status!=='REDEEMED'}).length;
- const convPct=mine.length?Math.round((red.length/mine.length)*100):0;
-
+ const red=mine.filter(c=>c.status==='REDEEMED'),camps=myOffers(),act=mine.filter(c=>eff(c)==='ACTIVE').length,pend=[...new Set(ev.filter(x=>x.result==='READ_VALID'&&x.coupon_id).map(x=>x.coupon_id))].filter(id=>{const c=mine.find(x=>x.id===id);return c&&c.status!=='REDEEMED'}).length;
  const rows=camps.map(o=>({n:o.offer,v:red.filter(c=>c.promotion_id===o.id||c.offer===o.offer).length})),mx=Math.max(1,...rows.map(r=>r.v));
-
- return`
-  <div style="margin-bottom:12px">
-    <div class="eyebrow">Panel del Comercio</div>
-    <h2>Resumen de Rendimiento</h2>
-    <p class="sub">Indicadores clave de tus campañas, lecturas y cupones canjeados.</p>
-  </div>
-
-  <div class="kpi-grid">
-    <div class="kpi" style="--accent:#16a36a;--bg-soft:#ecfdf5">
-      <div class="kpi-top"><span>Cupones Canjeados</span><div class="kpi-ico">✅</div></div>
-      <strong>${red.length}</strong>
-      <small>${convPct}% de conversión</small>
-    </div>
-    <div class="kpi" style="--accent:#f47721;--bg-soft:#fff3e8">
-      <div class="kpi-top"><span>Campañas activas</span><div class="kpi-ico">🏷️</div></div>
-      <strong>${activeCamps}</strong>
-      <small>De ${camps.length} creadas</small>
-    </div>
-    <div class="kpi" style="--accent:#0891b2;--bg-soft:#ecfeff">
-      <div class="kpi-top"><span>Cupones activos</span><div class="kpi-ico">🎟️</div></div>
-      <strong>${act}</strong>
-      <small>Disponibles en clientes</small>
-    </div>
-    <div class="kpi" style="--accent:#2563eb;--bg-soft:#eff6ff">
-      <div class="kpi-top"><span>Lecturas de código</span><div class="kpi-ico">📲</div></div>
-      <strong>${readsCount}</strong>
-      <small>Validaciones QR / texto</small>
-    </div>
-    <div class="kpi kpi-wide" style="--accent:#d97706;--bg-soft:#fffbeb">
-      <div class="kpi-top"><span>Leídos sin canjear</span><div class="kpi-ico">⏳</div></div>
-      <strong>${pend}</strong>
-      <small>Pendientes de confirmar canje</small>
-    </div>
-  </div>
-
-  <div class="exec-charts-grid">
-    <div class="card">
-      <h3>Canjes por campaña</h3>
-      <p class="sub" style="margin-bottom:10px">Distribución de cupones canjeados por oferta.</p>
-      ${rows.length?rows.map(r=>`<div class="row"><small>${esc(r.n)}</small><b>${r.v}</b></div><div class="bar"><i style="width:${r.v/mx*100}%"></i></div>`).join(''):'<p class="sub">Aún no hay campañas.</p>'}
-    </div>
-    ${dayH(red)}
-  </div>
- `;
-}
-
+ return`<div class="metrics"><div><span>Canjeados</span><b>${red.length}</b></div><div><span>Campañas activas</span><b>${camps.filter(isActive).length}</b></div><div><span>Cupones activos</span><b>${act}</b></div><div><span>Lecturas de código</span><b>${ev.filter(x=>x.result!=='REDEEMED').length}</b></div><div><span>Leídos sin canjear</span><b>${pend}</b></div></div>
+ <div class="card"><h3 style="margin-bottom:10px">Canjes por campaña</h3>${rows.length?rows.map(r=>`<div class="row"><small>${esc(r.n)}</small><b>${r.v}</b></div><div class="bar"><i style="width:${r.v/mx*100}%"></i></div>`).join(''):'<p class="sub">Aún no hay campañas.</p>'}</div>${dayH(red)}`}
 const rdt=c=>c.redeemed_at||(ev.find(x=>x.result==='REDEEMED'&&x.coupon_id===c.id)||{}).at||c.created_at;
 const COLORS=['#f47721','#2868a8','#198754','#8e44ad','#e64a38','#d4a017','#17a2b8','#6c757d'];
 function dayH(red){
@@ -678,10 +553,10 @@ function dayH(red){
  return`<div class="card">${head}<div>${legend}</div><div style="display:flex"><div style="display:flex;flex-direction:column;justify-content:space-between;height:130px;margin-top:14px;padding-right:6px;font-size:10px;color:var(--mu);text-align:right"><span>${mx}</span><span>0</span></div><div id="dsc" style="overflow-x:auto;flex:1"><div style="display:flex;gap:3px;min-width:max-content">${cols}</div></div></div></div>`}
 function execH(){return`<div id="ex">${execBody()}</div>`}
 function promosH(){const l=myOffers();if(!l.length)return'<div class="empty">No tienes campañas creadas en este momento.</div>';
- return`<div class="offer-grid">`+l.map(o=>{const a=isActive(o);return`<article class="card offer"><div class="vis"><span class="badge">${esc(o.discount)}</span><img loading="lazy" src="${esc(o.image)}" alt=""></div><div class="ob"><h3>${esc(o.shop)}</h3><p class="sub">${esc(o.offer)}</p><p class="sub">📍 ${esc(o.branch)}, Quito</p>${termsH(o.terms.length?o.terms:TERMS,o.validAt||('Sucursal '+o.branch))}<div class="row"><small class="sub">Hasta ${esc(o.expires)}</small><span class="pill ${a?'p-ok':'p-exp'}">${a?'ACTIVA':'INACTIVA'}</span></div></div></article>`}).join('')+`</div>`}
+ return l.map(o=>{const a=isActive(o);return`<article class="card offer"><div class="vis"><span class="badge">${esc(o.discount)}</span><img loading="lazy" src="${esc(o.image)}" alt=""></div><div class="ob"><h3>${esc(o.shop)}</h3><p class="sub">${esc(o.offer)}</p><p class="sub">📍 ${esc(o.branch)}, Quito</p>${termsH(o.terms.length?o.terms:TERMS,o.validAt||('Sucursal '+o.branch))}<div class="row"><small class="sub">Hasta ${esc(o.expires)}</small><span class="pill ${a?'p-ok':'p-exp'}">${a?'ACTIVA':'INACTIVA'}</span></div></div></article>`}).join('')}
 
 // ====== Inicio de la PWA ======
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;if(me&&view==='profile')render()});
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 render();loadOffers();if(me?.role==='client')loadCoupons();
 </script></body></html>
