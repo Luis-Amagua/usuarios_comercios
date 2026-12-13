@@ -105,6 +105,17 @@ label{display:block;font-size:11px;font-weight:800;margin:11px 0 5px;color:#4a41
 .empty{text-align:center;color:var(--mu);padding:28px 10px}
 .eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);background:none;font-size:18px;padding:8px;line-height:1}
 
+.notif-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.notif-lbl{font-weight:800;font-size:13.5px;color:var(--ink)}
+.switch-wrap{display:inline-flex;align-items:center;gap:8px;cursor:pointer;user-select:none}
+.switch-state{font-size:11.5px;font-weight:800;color:var(--mu);min-width:22px;text-align:right}
+.switch-ui{position:relative;width:52px;height:30px;border-radius:999px;background:#dfd4ca;transition:background .2s ease;flex-shrink:0}
+.switch-ui::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #00000029;transition:transform .2s ease}
+.switch-input{position:absolute;opacity:0;width:0;height:0}
+.switch-input:checked + .switch-ui{background:linear-gradient(135deg,var(--o2),var(--o))}
+.switch-input:checked + .switch-ui::after{transform:translateX(22px)}
+.switch-input:checked ~ .switch-state{color:var(--od)}
+
 @media(min-width:960px){
   body.desktop-wide{font-size:14px;background:linear-gradient(180deg,#ffead8 0,var(--cr) 220px) no-repeat,var(--cr)}
   body.desktop-wide .top-in{max-width:1200px}
@@ -156,6 +167,13 @@ let map = null, mapMarkersLayer = null, qr = null, pend = null, plan = 'free', p
 let userLoc = null, locActive = false, mer = [], mapSearchQ = '', claimingLock = false, redeemingLock = false;
 
 try { me = JSON.parse(localStorage.getItem('cf_me') || 'null'); } catch (e) { me = null; }
+
+try {
+  const cOff = JSON.parse(localStorage.getItem('cf_offers_cache') || 'null');
+  if (Array.isArray(cOff) && cOff.length) { offers = cOff; loaded = true; }
+  const cMer = JSON.parse(localStorage.getItem('cf_mer_cache') || 'null');
+  if (Array.isArray(cMer) && cMer.length) { mer = cMer; }
+} catch (e) {}
 
 function applyDeviceLayoutMode() {
   const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
@@ -238,17 +256,22 @@ function norm(r) {
 async function loadOffers() {
   if (!sb) return;
   try {
-    const { data, error } = await sb
-      .from('promotions')
-      .select('id,merchant_id,shop,branch,category,discount,offer,image,rating,expires,description,expires_iso,active,valid_at,terms')
-      .order('created_at', { ascending: false });
-    if (error) throw error;
-    offers = (data || []).map(norm);
-    loaded = true;
-    try {
-      const r = await sb.from('merchants').select('id,name,branch,address,category,lat,lng,logo,image');
-      if (r.data) mer = r.data;
-    } catch (e) {}
+    const [pRes, mRes] = await Promise.all([
+      sb.from('promotions')
+        .select('id,merchant_id,shop,branch,category,discount,offer,image,rating,expires,description,expires_iso,active,valid_at,terms')
+        .order('created_at', { ascending: false }),
+      sb.from('merchants')
+        .select('id,name,branch,address,category,lat,lng,logo,image')
+    ]);
+    if (!pRes.error && pRes.data) {
+      offers = pRes.data.map(norm);
+      loaded = true;
+      try { localStorage.setItem('cf_offers_cache', JSON.stringify(offers)); } catch (_) {}
+    }
+    if (!mRes.error && mRes.data) {
+      mer = mRes.data;
+      try { localStorage.setItem('cf_mer_cache', JSON.stringify(mer)); } catch (_) {}
+    }
     if (['home', 'promos', 'exec', 'coupons', 'admin'].includes(view)) render();
     if (view === 'map') initMap();
   } catch (e) { console.error(e); }
@@ -758,7 +781,13 @@ function distKm(lat1, lng1, lat2, lng2) {
 }
 function activeCampsForMerchant(m) {
   const act = offers.filter(isActive);
-  return act.filter(o => (m.id != null && String(o.merchantId) === String(m.id)) || (o.shop || '').trim().toLowerCase() === (m.name || '').trim().toLowerCase());
+  const mId = m?.id != null ? String(m.id).trim() : '';
+  const mName = (m?.name || '').trim().toLowerCase();
+  return act.filter(o => {
+    const oId = o.merchantId != null ? String(o.merchantId).trim() : '';
+    const oShop = (o.shop || '').trim().toLowerCase();
+    return (mId && oId && mId === oId) || (mName && oShop && mName === oShop);
+  });
 }
 function merchantLogoUrl(m, camps) {
   return m.logo || m.image || m.avatar_url || m.photo || (camps && camps[0] && camps[0].image) || '';
@@ -1006,16 +1035,34 @@ function urlBase64ToUint8Array(base64String) {
   return outputArray;
 }
 
-async function enablePushNotifications() {
+async function togglePushNotifications(wantOn) {
+  if (!wantOn) {
+    try {
+      if ('serviceWorker' in navigator) {
+        const reg = await navigator.serviceWorker.ready;
+        const sub = await reg.pushManager.getSubscription();
+        if (sub) await sub.unsubscribe();
+      }
+      localStorage.setItem('cf_push_enabled', '0');
+    } catch (e) { console.error(e); }
+    toast('Notificaciones desactivadas');
+    render();
+    return;
+  }
   if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
-    return toast('Tu navegador no soporta notificaciones push.');
+    toast('Tu navegador no soporta notificaciones push.');
+    return render();
   }
   if (!VAPID_PUBLIC_KEY) {
-    return toast('Falta configurar VAPID_PUBLIC_KEY en Secrets.');
+    toast('Falta configurar VAPID_PUBLIC_KEY en Secrets.');
+    return render();
   }
   try {
     const perm = await Notification.requestPermission();
-    if (perm !== 'granted') return toast('Permiso de notificaciones denegado.');
+    if (perm !== 'granted') {
+      toast('Permiso de notificaciones denegado.');
+      return render();
+    }
     const reg = await navigator.serviceWorker.ready;
     let sub = await reg.pushManager.getSubscription();
     if (!sub) {
@@ -1033,12 +1080,30 @@ async function enablePushNotifications() {
     if (sb) {
       await sb.from('push_subscriptions').upsert([payload], { onConflict: 'user_email' });
     }
-    toast('🔔 Notificaciones push activadas');
+    localStorage.setItem('cf_push_enabled', '1');
+    toast('🔔 Notificaciones activadas');
     render();
   } catch (err) {
     console.error(err);
     toast('No se pudieron activar las notificaciones.');
+    render();
   }
+}
+
+function profileH() {
+  const cl = me.role === 'client';
+  const adm = me.role === 'admin';
+  const pushSupported = ('Notification' in window) && ('serviceWorker' in navigator);
+  const isOn = pushSupported && Notification.permission === 'granted' && localStorage.getItem('cf_push_enabled') !== '0';
+
+  return `<div class="card" style="text-align:center"><div class="avatar">${esc((me.name || '?')[0]).toUpperCase()}</div><h2>${esc(me.name)}</h2><p class="sub">${cl ? esc(me.user) : adm ? 'Administrador del sistema' : 'Cuenta de comercio'}</p></div>
+ <div class="card">${cl
+      ? `<div class="kv"><span>Usuario (correo)</span><b>${esc(me.user)}</b></div><div class="kv"><span>Plan actual</span><b>${PLAN[me.plan] || PLAN.free}</b></div><div class="kv"><span>Miembro desde</span><b>${me.createdAt ? fday(me.createdAt) : 'Reciente'}</b></div>${me.status === 'pendiente_pago' ? '<div class="kv"><span>Estado</span><b style="color:var(--o)">Pago pendiente de aprobación</b></div>' : ''}`
+      : `<div class="kv"><span>Usuario</span><b>${esc(me.user || '—')}</b></div><div class="kv"><span>Fecha de alta</span><b>${me.createdAt ? fday(me.createdAt) : '—'}</b></div>`}</div>
+ <div class="card" id="cpw"><button class="btn sec" onclick="openCpw()">🔑 Cambiar contraseña</button></div>
+ ${pushSupported ? `<div class="card notif-row"><span class="notif-lbl">Activar notificaciones</span><label class="switch-wrap"><input type="checkbox" class="switch-input" ${isOn ? 'checked' : ''} onchange="togglePushNotifications(this.checked)"><span class="switch-ui"></span><span class="switch-state">${isOn ? 'ON' : 'OFF'}</span></label></div>` : ''}
+ ${ip ? '<button class="btn sec" style="margin-bottom:10px" onclick="ip.prompt();ip=null;render()">📲 Instalar app</button>' : ''}
+ <button class="btn red" onclick="logout()">Cerrar sesión</button>`;
 }
 
 function profileH() {
