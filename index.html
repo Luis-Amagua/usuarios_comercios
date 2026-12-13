@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cuponeraff"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Cuponeraff | descubre · ahorra · disfruta</title>
-<script src="config.js"></script>
+<script src="config.js" onerror="window.__NO_CFG=true"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://unpkg.com/html5-qrcode"></script>
@@ -35,7 +35,6 @@ label{display:block;font-size:11px;font-weight:800;margin:11px 0 5px;color:#4a41
 .tag{font-size:11.5px;font-weight:700;color:var(--mu);white-space:nowrap;margin:2px 0 8px;letter-spacing:.3px}.tag b{color:var(--o)}.tag i{font-style:normal;opacity:.45}
 .or{display:flex;align-items:center;gap:10px;color:var(--mu);font-size:11px;margin:18px 0}.or:before,.or:after{content:"";flex:1;height:1px;background:var(--ln)}
 
-/* Categorías */
 .cat-grid{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 12px;margin:0 -2px}.cat-grid::-webkit-scrollbar{display:none}
 .cat-tile{flex:0 0 112px;background:#fff;border:1.5px solid var(--ln);border-radius:18px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:5px;box-shadow:0 4px 14px #7a3a120d;transition:transform .12s,border-color .15s}
 .cat-tile:active{transform:scale(.96)}
@@ -54,7 +53,6 @@ label{display:block;font-size:11px;font-weight:800;margin:11px 0 5px;color:#4a41
 #tabs button{flex:1;background:none;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:10px;font-weight:700;color:var(--mu);padding:7px 0;border-radius:18px;transition:.15s}#tabs span{font-size:19px;filter:grayscale(1);opacity:.55}
 #tabs .on{color:var(--o);background:#fff1e6}#tabs .on span{filter:none;opacity:1}
 
-/* Mapa */
 .map-bar{display:flex;gap:8px;align-items:stretch;margin-bottom:10px;position:relative}
 .map-search-wrap{position:relative;flex:1;min-width:0}
 .map-search-wrap .field{padding:10px 34px 10px 36px;font-size:13px;background:#fff;border-radius:99px}
@@ -81,7 +79,6 @@ label{display:block;font-size:11px;font-weight:800;margin:11px 0 5px;color:#4a41
 .avatar{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,var(--o2),var(--od));color:#fff;font-size:28px;font-weight:900;display:grid;place-items:center;margin:6px auto 10px;box-shadow:0 8px 20px #f4772140}
 .kv{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--ln);gap:12px}.kv:last-child{border:0}.kv span{color:var(--mu)}.kv b{text-align:right;word-break:break-all}
 
-/* KPIs */
 .kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:13px}
 .kpi{background:#fff;border:1px solid #f4eadf;border-radius:20px;padding:14px;box-shadow:var(--sh);position:relative;overflow:hidden}
 .kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent,var(--o))}
@@ -108,7 +105,6 @@ label{display:block;font-size:11px;font-weight:800;margin:11px 0 5px;color:#4a41
 .empty{text-align:center;color:var(--mu);padding:28px 10px}
 .eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);background:none;font-size:18px;padding:8px;line-height:1}
 
-/* Vista de escritorio / Web amplia (>= 960px no standalone) */
 @media(min-width:960px){
   body.desktop-wide{font-size:14px;background:linear-gradient(180deg,#ffead8 0,var(--cr) 220px) no-repeat,var(--cr)}
   body.desktop-wide .top-in{max-width:1200px}
@@ -127,7 +123,6 @@ label{display:block;font-size:11px;font-weight:800;margin:11px 0 5px;color:#4a41
   body.desktop-wide #map{height:calc(100dvh - 220px);min-height:460px}
 }
 
-/* En modo PWA standalone mantener diseño móvil/app compacto */
 @media(display-mode:standalone){
   body.desktop-wide .top-in,body.desktop-wide .wrap{max-width:620px;padding:16px}
   body.desktop-wide #tabs{max-width:600px}
@@ -140,10 +135,9 @@ label{display:block;font-size:11px;font-weight:800;margin:11px 0 5px;color:#4a41
 <body>
 <div id="app"></div><nav id="tabs"></nav><div id="sheet" onclick="if(event.target===this)closeSheet()"></div><div id="sheet2" onclick="if(event.target===this)closeLegal()"></div><div id="toast"></div>
 <script>
-// ====== CONFIGURACIÓN EXTERNA (sin secretos quemados en index.html) ======
 const CFG = window.CF_CONFIG || {};
-const SB_URL = CFG.SB_URL || '';
-const SB_KEY = CFG.SB_KEY || '';
+const SB_URL = CFG.SB_URL || 'https://rrflbkkrhmayutwubfon.supabase.co';
+const SB_KEY = CFG.SB_KEY || 'sb_publishable_RoM1wH4v0woX81X2lglBzQ_eE3dxIQd';
 const VAPID_PUBLIC_KEY = CFG.VAPID_PUBLIC_KEY || '';
 const sb = (window.supabase && SB_URL && SB_KEY)
   ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true } })
@@ -162,7 +156,6 @@ let userLoc = null, locActive = false, mer = [], mapSearchQ = '', claimingLock =
 
 try { me = JSON.parse(localStorage.getItem('cf_me') || 'null'); } catch (e) { me = null; }
 
-// Detección adaptativa: Android, iPhone (iOS) y Web escritorio
 function applyDeviceLayoutMode() {
   const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
   const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
@@ -174,6 +167,7 @@ window.addEventListener('resize', applyDeviceLayoutMode);
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&', '<': '<', '>': '>', '"': '"', "'": ''' }[c]));
+const onlyDigits = s => String(s ?? '').split('').filter(ch => ch >= '0' && ch <= '9').join('');
 const uid = () => 'CO-' + (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now()).replaceAll('-', '').slice(0, 20).toUpperCase();
 function shortCode() {
   const L = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
@@ -193,7 +187,11 @@ const logSub = x => {
   const t = x.result === 'READ_VALID' ? 'Pendiente de confirmación' : x.result === 'REDEEMED' ? '' : (x.token ? 'Código ' + x.token : '');
   return t ? `<br><span class="sub">${esc(t)}</span>` : '';
 };
-const okMail = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+function okMail(e) {
+  const at = e.indexOf('@');
+  const dot = e.lastIndexOf('.');
+  return at > 0 && dot > at + 1 && dot < e.length - 1 && !e.includes(' ');
+}
 const pw = (id, ph = '', ac = 'current-password', min = '', ev = '') =>
   `<div style="position:relative"><input class="field" id="${id}" type="password" required autocomplete="${ac}" placeholder="${ph}" ${min}${ev ? `oninput="${ev}" ` : ''}style="padding-right:48px"><button type="button" class="eye" onclick="eye('${id}',this)" aria-label="Mostrar u ocultar contraseña">👁️</button></div>`;
 function eye(id, b) {
@@ -206,7 +204,6 @@ function eye(id, b) {
 const PLAN = { free: 'Plan Free · 10 cupones', monthly: 'Plan Mensual · $2.99', annual: 'Plan Anual · $19.99' };
 const RES = { READ_VALID: 'Lectura válida', REDEEMED: 'Canje confirmado', NOT_FOUND: 'No reconocido', WRONG_MERCHANT: 'Otro comercio', ALREADY_REDEEMED: 'Ya utilizado', EXPIRED: 'Vencido', INACTIVE: 'Inactivo' };
 
-// ====== Datos ======
 function norm(r) {
   let t = r.terms ?? [];
   if (typeof t === 'string') {
@@ -243,7 +240,7 @@ async function loadOffers() {
     offers = (data || []).map(norm);
     loaded = true;
     try {
-      const r = await sb.from('merchants').select('id,name,branch,address,category,lat,lng,logo,image,created_at');
+      const r = await sb.from('merchants').select('id,name,branch,address,category,lat,lng,logo,image');
       if (r.data) mer = r.data;
     } catch (e) {}
     if (['home', 'promos', 'exec', 'coupons', 'admin'].includes(view)) render();
@@ -279,7 +276,6 @@ async function loadCoupons() {
   return coupons;
 }
 
-// ====== Navegación ======
 function go(v) {
   stopScan();
   view = v;
@@ -368,7 +364,6 @@ function logout() {
   toast('Sesión cerrada');
 }
 
-// ====== Acceso (contra Base de Datos, sin credenciales quemadas en index) ======
 function authH() {
   return `<div class="wrap"><div class="auth-shell"><div class="hero"><div class="logo" style="font-size:30.6px">Cuponera<b>ff.</b></div><p class="tag">Descubre <i>·</i> <b>Ahorra</b> <i>·</i> Disfruta</p><p class="sub">Cupones en tus restaurantes favoritos de Quito.</p></div>
 <form class="card" onsubmit="clientLogin(event)"><h3>Inicia sesión</h3>
@@ -396,7 +391,6 @@ async function clientLogin(e) {
   if (!sb) return toast('Error de configuración de base de datos.');
   const raw = $('#le').value.trim().toLowerCase();
   const p = $('#lp').value;
-  // Permite iniciar sesión tanto con "cliente" como con "cliente@cuponeraff.com", y también "admin"
   const emailCandidate = raw.includes('@') ? raw : `${raw}@cuponeraff.com`;
   const btn = $('#lbtn');
   if (btn) { btn.disabled = true; btn.textContent = 'Verificando...'; }
@@ -445,7 +439,7 @@ async function merchantLogin(e) {
   try {
     const { data } = await sb
       .from('merchants')
-      .select('id,name,username,created_at')
+      .select('id,name,username')
       .eq('username', u)
       .eq('password', p)
       .limit(1);
@@ -459,11 +453,10 @@ async function merchantLogin(e) {
     toast('Usuario o contraseña incorrectos');
     return;
   }
-  setMe({ role: 'merchant', merchantId: m.id, name: m.name, user: m.username || u, createdAt: m.created_at || null });
+  setMe({ role: 'merchant', merchantId: m.id, name: m.name, user: m.username || u, createdAt: null });
   loadOffers();
 }
 
-// ====== Hojas (modales) ======
 let sheetOpen = false;
 function sheet(h) {
   const s = $('#sheet');
@@ -498,7 +491,7 @@ function openRegister() {
 <div class="err" id="rbe"></div>
 <label>Correo electrónico</label><input class="field" id="rm" type="email" required maxlength="120" oninput="hideMailErr()">
 <div class="err" id="rme"></div>
-<label>Celular</label><input class="field" id="rph" type="tel" inputmode="numeric" maxlength="10" required placeholder="09XXXXXXXX" oninput="this.value=this.value.replace(/\\D/g,'');chkPhone('rph','rphe')"><div class="err" id="rphe"></div>
+<label>Celular</label><input class="field" id="rph" type="tel" inputmode="numeric" maxlength="10" required placeholder="09XXXXXXXX" oninput="this.value=onlyDigits(this.value);chkPhone('rph','rphe')"><div class="err" id="rphe"></div>
 <label>Contraseña</label>${pw('rp1', 'Mínimo 8 caracteres', 'new-password', 'minlength="8" ', "chkPw('rp1','rp2','rp2e')")}
 <label>Confirmar contraseña</label>${pw('rp2', '', 'new-password', 'minlength="8" ', "chkPw('rp1','rp2','rp2e')")}<div class="err" id="rp2e"></div>
 <label style="display:flex;gap:8px;font-weight:600"><input id="rc" type="checkbox" required style="width:auto"><span>He leído y acepto la <button type="button" class="link" onclick="openPrivacy('u')">Política de Privacidad</button> y autorizo el tratamiento de mis datos personales.</span></label>
@@ -558,7 +551,10 @@ function phoneErr(v) {
   if (v.length && !'09'.startsWith(v.slice(0, 2))) return 'El celular debe empezar con 09.';
   if (v.length !== 10) return 'El celular debe tener exactamente 10 dígitos.';
   const r = v.slice(2);
-  if (/^(\d)\1+$/.test(r) || '01234567890123456789'.includes(r) || '98765432109876543210'.includes(r)) return 'Ingresa un número de celular real, no uno inventado.';
+  const allSame = r.split('').every(ch => ch === r[0]);
+  if (allSame || '01234567890123456789'.includes(r) || '98765432109876543210'.includes(r)) {
+    return 'Ingresa un número de celular real, no uno inventado.';
+  }
   return '';
 }
 function chkPhone(id, eid, force) {
@@ -646,7 +642,7 @@ function openMReq() {
   sheet(`<h2>Quiero ser comercio socio</h2><p class="sub">Revisaremos tu información y te contactaremos.</p>
 <form onsubmit="sendMReq(event)"><label>Nombre del comercio</label><input class="field" id="bn" required maxlength="120">
 <label>Correo electrónico</label><input class="field" id="be" type="email" required maxlength="120">
-<label>Celular</label><input class="field" id="bp" type="tel" inputmode="numeric" maxlength="10" required placeholder="09XXXXXXXX" oninput="this.value=this.value.replace(/\\D/g,'');chkPhone('bp','bpe')"><div class="err" id="bpe"></div>
+<label>Celular</label><input class="field" id="bp" type="tel" inputmode="numeric" maxlength="10" required placeholder="09XXXXXXXX" oninput="this.value=onlyDigits(this.value);chkPhone('bp','bpe')"><div class="err" id="bpe"></div>
 <label>Dirección</label><input class="field" id="ba" required maxlength="220" placeholder="Calle, sector y ciudad">
 <label>Instagram (opcional)</label><input class="field" id="bi"><label>TikTok (opcional)</label><input class="field" id="bt"><label>Facebook (opcional)</label><input class="field" id="bf">
 <label style="display:flex;gap:8px;font-weight:600"><input id="bc" type="checkbox" required style="width:auto"><span>He leído y acepto la <button type="button" class="link" onclick="openPrivacy('c')">Política de Privacidad para Comercios</button> y autorizo el tratamiento de los datos del comercio.</span></label>
@@ -663,9 +659,8 @@ async function sendMReq(e) {
   sheet('<div class="empty"><div style="font-size:32px">🎉</div><h2>¡Gracias por tu interés!</h2><p class="sub" style="margin:8px 0 16px">Revisaremos tu solicitud y nos pondremos en contacto contigo.</p><button class="btn" onclick="closeSheet()">Listo</button></div>');
 }
 
-// ====== Cliente: Inicio ======
 const CAT = { burger: ['🍔', 'Hamburguesas'], pizza: ['🍕', 'Pizza'], cafe: ['☕', 'Cafeterías'], dessert: ['🍰', 'Postres'], helado: ['🍦', 'Heladería'] };
-const catKey = v => { const t = (v || '').toLowerCase(); return /pizza/.test(t) ? 'pizza' : /burger|hambur/.test(t) ? 'burger' : /caf[eé]/.test(t) ? 'cafe' : /helad|gelato|ice ?cream/.test(t) ? 'helado' : /postre|dessert/.test(t) ? 'dessert' : t; };
+const catKey = v => { const t = (v || '').toLowerCase(); return t.includes('pizza') ? 'pizza' : (t.includes('burger') || t.includes('hambur')) ? 'burger' : (t.includes('cafe') || t.includes('café')) ? 'cafe' : (t.includes('helad') || t.includes('gelato') || t.includes('ice')) ? 'helado' : (t.includes('postre') || t.includes('dessert')) ? 'dessert' : t; };
 const catLbl = k => CAT[k] ? CAT[k][0] + ' ' + CAT[k][1] : '🍽️ ' + (k ? k[0].toUpperCase() + k.slice(1) : 'Otros');
 
 function listH() {
@@ -750,7 +745,6 @@ async function claim(id) {
   toast('¡Cupón guardado!');
 }
 
-// ====== Cliente: Mapa ======
 function distKm(lat1, lng1, lat2, lng2) {
   const R = 6371, dLat = (lat2 - lat1) * Math.PI / 180, dLng = (lng2 - lng1) * Math.PI / 180;
   const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
@@ -889,7 +883,6 @@ async function initMap(overrideList) {
   const container = $('#map');
   if (!container || !window.L) return;
   try {
-    // Reutilizar instancia si sigue montada en el mismo contenedor DOM
     if (!map || map.getContainer() !== container) {
       if (map) { try { map.remove(); } catch (_) {} map = null; }
       const start = userLoc ? [userLoc.lat, userLoc.lng] : [-0.165, -78.484];
@@ -949,7 +942,6 @@ async function initMap(overrideList) {
   } catch (e) { console.error(e); }
 }
 
-// ====== Cliente: Mis cupones (con acceso directo al Mapa filtrado por el comercio) ======
 function cardH(c) {
   const s = eff(c), on = s === 'ACTIVE', t = termsOf(c);
   const branchText = c.branch || 'Ver en mapa';
@@ -999,10 +991,9 @@ function showCoupon(id) {
   if (window.QRCode) new QRCode($('#qrb'), { text: 'CUPONERAFF|' + c.token, width: 180, height: 180, colorDark: '#252525', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
 }
 
-// ====== Notificaciones Push PWA ======
 function urlBase64ToUint8Array(base64String) {
   const padding = '='.repeat((4 - base64String.length % 4) % 4);
-  const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+  const base64 = (base64String + padding).replaceAll('-', '+').replaceAll('_', '/');
   const rawData = window.atob(base64);
   const outputArray = new Uint8Array(rawData.length);
   for (let i = 0; i < rawData.length; ++i) outputArray[i] = rawData.charCodeAt(i);
@@ -1014,7 +1005,7 @@ async function enablePushNotifications() {
     return toast('Tu navegador no soporta notificaciones push.');
   }
   if (!VAPID_PUBLIC_KEY) {
-    return toast('Falta configurar VAPID_PUBLIC_KEY en config.js.');
+    return toast('Falta configurar VAPID_PUBLIC_KEY en Secrets.');
   }
   try {
     const perm = await Notification.requestPermission();
@@ -1044,7 +1035,6 @@ async function enablePushNotifications() {
   }
 }
 
-// ====== Perfil (cliente, comercio y admin) ======
 function profileH() {
   const cl = me.role === 'client';
   const adm = me.role === 'admin';
@@ -1112,7 +1102,6 @@ async function cpSave(e) {
   render();
 }
 
-// ====== Comercio ======
 let mine = [], ev = [];
 const myOffers = () => offers.filter(o => o.merchantId === me.merchantId || o.shop.toLowerCase() === me.name.toLowerCase());
 
@@ -1158,13 +1147,21 @@ async function logEv(token, result, detail, c) {
   ev.unshift(e);
 }
 
+function isValidTokenFormat(s) {
+  if (s.length < 4 || s.length > 32) return false;
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    const ok = (ch >= 'A' && ch <= 'Z') || (ch >= '0' && ch <= '9') || ch === '-';
+    if (!ok) return false;
+  }
+  return true;
+}
+
 async function validate(v) {
   const en = (v || '').trim().toUpperCase();
   if (!en) return toast('Introduce o escanea un código');
-  // Sanitización estricta contra inyección en filtros .or()
-  if (!/^[A-Z0-9-]{4,32}$/.test(en)) {
-    return toast('Formato de código inválido');
-  }
+  if (!isValidTokenFormat(en)) return toast('Formato de código inválido');
+
   let c = null;
   if (sb) {
     try {
@@ -1366,7 +1363,6 @@ function promosH() {
   }).join('') + `</div>`;
 }
 
-// ====== Panel Admin (para cuenta admin en BD) ======
 let adminData = { users: 0, merchants: 0, coupons: 0, requests: [] };
 async function loadAdmin() {
   if (!sb) return;
@@ -1407,7 +1403,6 @@ function adminH() {
   return `<div style="margin-bottom:12px"><div class="eyebrow">Administración</div><h2>Panel General Cuponeraff</h2></div><div id="adminBox">${adminBodyH()}</div>`;
 }
 
-// ====== Inicio de la PWA ======
 document.addEventListener('click', e => {
   const box = document.querySelector('.map-search-wrap');
   const sug = $('#mapSuggest');
