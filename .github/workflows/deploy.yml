@@ -30,13 +30,15 @@ jobs:
           SB_KEY: ${{ secrets.SB_KEY }}
           VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
         run: |
-          cat << 'EOF' > config.js
-          window.CF_CONFIG = {
-            SB_URL: "${SB_URL}",
-            SB_KEY: "${SB_KEY}",
-            VAPID_PUBLIC_KEY: "${VAPID_PUBLIC_KEY}"
-          };
-          EOF
+          node -e '
+            const fs = require("fs");
+            const cfg = {
+              SB_URL: (process.env.SB_URL || "").trim(),
+              SB_KEY: (process.env.SB_KEY || "").trim(),
+              VAPID_PUBLIC_KEY: (process.env.VAPID_PUBLIC_KEY || "").trim()
+            };
+            fs.writeFileSync("config.js", "window.CF_CONFIG = " + JSON.stringify(cfg, null, 2) + ";\n");
+          '
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
