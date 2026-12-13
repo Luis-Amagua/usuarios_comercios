@@ -1,4 +1,4 @@
-const V = 'cf-v7';
+const V = 'cf-v8';
 const SHELL = [
   './',
   'index.html',
@@ -30,6 +30,7 @@ self.addEventListener('fetch', e => {
   const u = new URL(r.url);
   if (
     r.method !== 'GET' ||
+    !u.protocol.startsWith('http') ||
     u.hostname.endsWith('supabase.co') ||
     u.hostname.includes('cartocdn.com') ||
     u.hostname.endsWith('tile.openstreetmap.org')
@@ -64,7 +65,6 @@ self.addEventListener('fetch', e => {
   );
 });
 
-// ====== Notificaciones Push ======
 self.addEventListener('push', e => {
   let data = {
     title: 'Cuponeraff',
@@ -73,8 +73,7 @@ self.addEventListener('push', e => {
   };
   if (e.data) {
     try {
-      const parsed = e.data.json();
-      data = { ...data, ...parsed };
+      data = { ...data, ...e.data.json() };
     } catch (_) {
       data.body = e.data.text() || data.body;
     }
