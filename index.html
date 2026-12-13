@@ -166,7 +166,12 @@ applyDeviceLayoutMode();
 window.addEventListener('resize', applyDeviceLayoutMode);
 
 const $ = s => document.querySelector(s);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&', '<': '<', '>': '>', '"': '"', "'": ''' }[c]));
+const esc = s => String(s ?? '')
+  .replaceAll('&', String.fromCharCode(38) + 'amp;')
+  .replaceAll('<', String.fromCharCode(38) + 'lt;')
+  .replaceAll('>', String.fromCharCode(38) + 'gt;')
+  .replaceAll('"', String.fromCharCode(38) + 'quot;')
+  .replaceAll("'", String.fromCharCode(38) + '#39;');
 const onlyDigits = s => String(s ?? '').split('').filter(ch => ch >= '0' && ch <= '9').join('');
 const uid = () => 'CO-' + (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now()).replaceAll('-', '').slice(0, 20).toUpperCase();
 function shortCode() {
