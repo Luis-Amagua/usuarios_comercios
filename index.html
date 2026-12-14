@@ -262,7 +262,7 @@ async function loadOffers() {
         .select('id,merchant_id,shop,branch,category,discount,offer,image,rating,expires,description,expires_iso,active,valid_at,terms')
         .order('created_at', { ascending: false }),
       sb.from('merchants')
-        .select('id,name,branch,address,category,lat,lng,logo,image')
+        .select('id,name,branch,address,category,lat,lng')
     ]);
     if (!pRes.error && pRes.data) {
       offers = pRes.data.map(norm);
@@ -939,7 +939,7 @@ async function initMap(overrideList) {
         .bindPopup('<b>Tú estás aquí</b>');
     }
     if (sb && (!mer || !mer.length)) {
-      const { data } = await sb.from('merchants').select('id,name,branch,address,category,lat,lng,logo,image');
+      const { data } = await sb.from('merchants').select('id,name,branch,address,category,lat,lng');
       if (data && data.length) mer = data;
     }
     const qLow = mapSearchQ.trim().toLowerCase();
