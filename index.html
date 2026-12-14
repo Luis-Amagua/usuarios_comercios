@@ -253,6 +253,7 @@ function norm(r) {
   };
 }
 
+
 async function loadOffers() {
   if (!sb) return;
   try {
@@ -779,6 +780,7 @@ function distKm(lat1, lng1, lat2, lng2) {
   const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
+
 function activeCampsForMerchant(m) {
   const act = offers.filter(isActive);
   const mId = m?.id != null ? String(m.id).trim() : '';
@@ -789,6 +791,8 @@ function activeCampsForMerchant(m) {
     return (mId && oId && mId === oId) || (mName && oShop && mName === oShop);
   });
 }
+
+
 function merchantLogoUrl(m, camps) {
   return m.logo || m.image || m.avatar_url || m.photo || (camps && camps[0] && camps[0].image) || '';
 }
@@ -1088,6 +1092,22 @@ async function togglePushNotifications(wantOn) {
     toast('No se pudieron activar las notificaciones.');
     render();
   }
+}
+
+function profileH() {
+  const cl = me.role === 'client';
+  const adm = me.role === 'admin';
+  const pushSupported = ('Notification' in window) && ('serviceWorker' in navigator);
+  const isOn = pushSupported && Notification.permission === 'granted' && localStorage.getItem('cf_push_enabled') !== '0';
+
+  return `<div class="card" style="text-align:center"><div class="avatar">${esc((me.name || '?')[0]).toUpperCase()}</div><h2>${esc(me.name)}</h2><p class="sub">${cl ? esc(me.user) : adm ? 'Administrador del sistema' : 'Cuenta de comercio'}</p></div>
+ <div class="card">${cl
+      ? `<div class="kv"><span>Usuario (correo)</span><b>${esc(me.user)}</b></div><div class="kv"><span>Plan actual</span><b>${PLAN[me.plan] || PLAN.free}</b></div><div class="kv"><span>Miembro desde</span><b>${me.createdAt ? fday(me.createdAt) : 'Reciente'}</b></div>${me.status === 'pendiente_pago' ? '<div class="kv"><span>Estado</span><b style="color:var(--o)">Pago pendiente de aprobación</b></div>' : ''}`
+      : `<div class="kv"><span>Usuario</span><b>${esc(me.user || '—')}</b></div><div class="kv"><span>Fecha de alta</span><b>${me.createdAt ? fday(me.createdAt) : '—'}</b></div>`}</div>
+ <div class="card" id="cpw"><button class="btn sec" onclick="openCpw()">🔑 Cambiar contraseña</button></div>
+ ${pushSupported ? `<div class="card notif-row"><span class="notif-lbl">Activar notificaciones</span><label class="switch-wrap"><input type="checkbox" class="switch-input" ${isOn ? 'checked' : ''} onchange="togglePushNotifications(this.checked)"><span class="switch-ui"></span><span class="switch-state">${isOn ? 'ON' : 'OFF'}</span></label></div>` : ''}
+ ${ip ? '<button class="btn sec" style="margin-bottom:10px" onclick="ip.prompt();ip=null;render()">📲 Instalar app</button>' : ''}
+ <button class="btn red" onclick="logout()">Cerrar sesión</button>`;
 }
 
 function profileH() {
